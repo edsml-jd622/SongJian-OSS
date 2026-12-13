@@ -1,0 +1,15 @@
+.module-date-input{position:relative;display:block;min-inline-size:0;inline-size:100%}
+.module-date-input>input[type=date]{
+ display:block;box-sizing:border-box;min-inline-size:0;inline-size:100%;min-block-size:44px;
+ appearance:none;text-align:start;
+}
+.module-date-input>input::-webkit-date-and-time-value{text-align:start;margin:0}
+.module-date-placeholder{display:none}
+@supports selector(input::-webkit-datetime-edit){
+ .module-date-input[data-empty=true]>input:not(:focus)::-webkit-datetime-edit{color:transparent}
+ .module-date-input>input:not(:focus)+.module-date-placeholder{
+  position:absolute;display:block;inset-inline-start:11px;inset-inline-end:28px;inset-block-start:50%;
+  transform:translateY(-50%);color:var(--muted,#5d6f66);font-size:14px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;pointer-events:none;
+ }
+}

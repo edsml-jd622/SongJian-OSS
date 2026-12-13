@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {deviceToday,recommendedMeal,shiftMealDate,mealName,goalsSchema} from './meal-diary.ts';
+import {applyMealAnalysis,compositionTotals} from './meal-composition.ts';
+const food={version:1,name:'合成食物',basis:{amount:1,unit:'个'},nutrition:{calories_kcal:10,protein_g:1,carbs_g:1,fat_g:0},coverImageId:null};
+const entry=(name,quantity,nutrition=food.nutrition)=>({id:crypto.randomUUID(),foodId:null,quantity,food:{...food,name,nutrition}});
+test('Explicit zone dates and meal recommendations cross UTC midnight and ordinary meal boundaries',()=>{assert.equal(deviceToday(new Date('2026-10-21T18:00:00Z'),'Asia/Shanghai'),'2026-10-22');for(const [time,name] of [['22:00','早餐'],['04:00','午餐'],['10:00','晚餐'],['15:00','加餐']])assert.equal(recommendedMeal(new Date('2026-10-21T'+time+':00Z'),'Asia/Shanghai'),name);assert.equal(shiftMealDate('2024-03-01',-1),'2024-02-29');assert.equal(shiftMealDate('2026-12-31',1),'2027-01-01');assert.equal(mealName('旧记录：今日午餐'),'午餐');assert.equal(mealName('旧自定义食物'),'加餐');});
+test('automatic analysis fills null entries, skips duplicates and retains source quantities without mutation',()=>{const known=entry('已知',2),missing=entry('缺失',3,null),source={version:1,entries:[known,missing],analysisImageIds:[]},before=structuredClone(source);const result={version:1,proposals:[{food:known.food,quantity:2,possibleDuplicateOf:[known.id],reason:'重复'},{food:{...missing.food,nutrition:food.nutrition},quantity:3,possibleDuplicateOf:[missing.id],reason:'补全'},{food:{...food,name:'新食物'},quantity:1,possibleDuplicateOf:[],reason:'估算'}],assumptions:['合成']};const next=applyMealAnalysis(source,result);assert.deepEqual(source,before);assert.equal(next.entries.length,3);assert.deepEqual(next.entries[0],known);assert.equal(next.entries[1].quantity,3);assert.equal(compositionTotals(next.entries).calories_kcal,60);assert.equal(next.proposals,undefined);assert.equal(Object.keys(next.entryReasons).length,2);});
+test('automatic results reject overflow atomically instead of dropping food',()=>{const source={version:1,entries:Array.from({length:30},()=>entry('旧',1)),analysisImageIds:[]};assert.throws(()=>applyMealAnalysis(source,{version:1,proposals:[{food,quantity:1,possibleDuplicateOf:[],reason:''}],assumptions:[]}));assert.equal(source.entries.length,30);});
+test('goals reject nulls, zero, negative and nonfinite targets',()=>{const values={calories_kcal:2000,protein_g:120,carbs_g:200,fat_g:60};assert.equal(goalsSchema.safeParse(values).success,true);for(const calories_kcal of [null,0,-1,Infinity,100001])assert.equal(goalsSchema.safeParse({...values,calories_kcal}).success,false);});
+
+test('device timezone changes both defaults at the same instant and observes DST',()=>{
+ const now=new Date('2026-10-22T01:00:00Z');
+ assert.equal(deviceToday(now,'America/Los_Angeles'),'2026-10-21');assert.equal(recommendedMeal(now,'America/Los_Angeles'),'晚餐');
+ assert.equal(deviceToday(now,'Asia/Tokyo'),'2026-10-22');assert.equal(recommendedMeal(now,'Asia/Tokyo'),'早餐');
+ assert.equal(deviceToday(new Date('2026-03-08T07:30:00Z'),'America/New_York'),'2026-03-08');assert.equal(recommendedMeal(new Date('2026-03-08T07:30:00Z'),'America/New_York'),'加餐');
+ const previous=process.env.TZ;try{process.env.TZ='America/Los_Angeles';assert.equal(deviceToday(now),'2026-10-21');assert.equal(recommendedMeal(now),'晚餐');}finally{if(previous===undefined)delete process.env.TZ;else process.env.TZ=previous;}
+});

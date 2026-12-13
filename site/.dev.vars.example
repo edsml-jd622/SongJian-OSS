@@ -1,0 +1,5 @@
+SONGJIAN_OWNER_EMAIL=owner@example.test
+SONGJIAN_SITE_URL=http://127.0.0.1:8787
+SONGJIAN_LOCAL_HTTP=1
+# Optional. Store the SHA-256 hex digest of the bridge token, never the token itself.
+# BRIDGE_TOKEN_SHA256=

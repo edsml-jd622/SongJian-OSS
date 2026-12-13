@@ -1,0 +1,18 @@
+.language-switch{display:inline-flex;align-items:center;flex-shrink:0;gap:2px;padding:3px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent);border-radius:20px;color:inherit}
+.language-switch>button{appearance:none;min-width:34px;min-height:32px;padding:5px 8px;border:0;border-radius:16px;background:transparent;color:inherit;font:500 11px/1.2 Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.language-switch>button[aria-pressed=true]{background:color-mix(in srgb,currentColor 14%,transparent)}
+.language-switch>button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.cinema-nav .language-switch{color:#e2e5e7}
+.standalone-language{display:flex;justify-content:flex-end;margin-bottom:16px}
+html[lang=en] .cinema-nav nav>a{letter-spacing:0}
+html[lang=en] .u208-dock button>span{font-size:10px;letter-spacing:0}
+html[lang=en] .cinema-hero h1{font-size:clamp(42px,7vw,108px);letter-spacing:.01em;overflow-wrap:break-word}
+html[lang=en] .cinema-series-copy h3{overflow-wrap:break-word}
+html[lang=en] .cinema-hero-copy .cinema-kicker,html[lang=en] .cinema-series-copy>span{font-size:12px;letter-spacing:.18em}
+html[lang=en] .cinema-section-heading h2{letter-spacing:1px;overflow-wrap:break-word}
+@media(max-width:700px){.cinema-nav nav>a{white-space:nowrap}.cinema-nav nav>a[href^="/space"]>span{display:none}html[lang=en] .cinema-hero h1{font-size:clamp(32px,9vw,48px);letter-spacing:0}html[lang=en] .cinema-series-copy h3{font-size:27px;letter-spacing:0}html[lang=en] .cinema-section-heading h2{font-size:32px}html[lang=en] .cinema-hero-copy .cinema-kicker,html[lang=en] .cinema-series-copy>span{font-size:11px}}
+@media(max-width:700px){.cinema-nav nav{gap:10px}.cinema-nav{padding-inline:14px;gap:10px}.cinema-nav .language-switch{gap:0;padding:2px}.cinema-nav .language-switch>button{min-width:28px;padding:5px;min-height:32px}.workspace .topbar-actions{flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:75%}.workspace .topbar{gap:8px;height:auto;min-height:60px;padding:8px 16px}.topbar>span{min-width:66px}html[lang=en] .cinema-nav nav>a{font-size:9px}html[lang=en] .cinema-nav .cinema-brand>span{letter-spacing:1px;font-size:15px}html[lang=en] .topbar>span{font-size:11px}html[lang=en] .sidebar .u208-dock button span{font-size:8px;letter-spacing:0;max-width:100%;text-align:center}}
+/* Keep the private header above scrolling content, with a crisp opaque surface. */
+@media(max-width:700px){
+ .workspace .topbar{position:sticky;top:0;z-index:50;isolation:isolate;background:#f3f5f9;filter:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:calc(8px + env(safe-area-inset-top))}
+}

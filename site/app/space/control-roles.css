@@ -1,0 +1,114 @@
+/* Action, metadata and copy are distinguished by shape as well as colour.
+   Token values live on the theme root, including when a dialog enters the top layer. */
+[data-space-theme] {
+ --action-fill:#246353; --action-on:#fff; --action-ink:#215b50;
+ --action-paper:#f6fcf9; --action-edge:#77a599; --action-radius:11px;
+ --action-depth:0 2px 0 #234e401f; --action-focus:#175f52;
+ --tag-radius:6px; --tag-ink:#35586c; --tag-paper:#e6eff4;
+ --tag-own:#1b624d; --tag-own-paper:#deefe7; --tag-share:#62428b; --tag-share-paper:#f0e8fa;
+ --action-danger:#982f32; --action-warning:#fff3f1;
+}
+[data-space-theme="animal-island"] {
+ --action-fill:var(--animal-yellow); --action-on:#563b16; --action-ink:var(--animal-deep);
+ --action-paper:var(--animal-paper); --action-edge:#ad915c; --action-radius:24px;
+ --action-depth:0 3px 0 var(--animal-neutral-shadow); --action-focus:var(--animal-deep);
+ --tag-radius:9px; --tag-ink:#785123; --tag-paper:#faebbe;
+ --tag-own:#285f44; --tag-own-paper:#dff1d3; --tag-share:#30597b; --tag-share-paper:#dfedf8;
+}
+[data-space-theme="hyrule"] {
+ --action-fill:var(--hyrule-gold); --action-on:#161d21; --action-ink:var(--hyrule-blue);
+ --action-paper:var(--hyrule-raised); --action-edge:#789ca5; --action-radius:3px;
+ --action-depth:inset 0 0 0 2px #101518,inset 0 0 0 3px #efd18a47; --action-focus:var(--hyrule-gold);
+ --tag-radius:2px; --tag-ink:#f3da9f; --tag-paper:#403728;
+ --tag-own:#92edf3; --tag-own-paper:#163b43; --tag-share:#d9c3ff; --tag-share-paper:#383151;
+ --action-danger:#ffb4a8; --action-warning:#46282c;
+}
+[data-space-theme="shinobi"], [data-space-theme="grand-line"] {
+ --action-fill:var(--adventure-action); --action-on:#fff8e8; --action-ink:var(--adventure-accent);
+ --action-paper:var(--adventure-paper); --action-edge:var(--adventure-line);
+ --action-radius:var(--adventure-radius); --action-focus:var(--adventure-accent);
+}
+[data-space-theme="shinobi"] {
+ --action-depth:inset 3px 0 #b85132,0 2px 0 #61332140;
+ --tag-radius:3px; --tag-ink:#704323; --tag-paper:#f3dfbf;
+ --tag-own:#364d30; --tag-own-paper:#e0e7cb; --tag-share:#882e21; --tag-share-paper:#fadacf;
+}
+[data-space-theme="grand-line"] {
+ --action-depth:inset 0 0 0 2px #ffe8b638,0 2px 0 #a68b59;
+ --tag-radius:6px; --tag-ink:#694b17; --tag-paper:#f7e5b0;
+ --tag-own:#144e61; --tag-own-paper:#d1e9ec; --tag-share:#684234; --tag-share-paper:#f5ddcd;
+}
+
+/* Preserve the geometry of toolbars, compact inline actions and icon buttons. */
+[data-space-theme] :is(button,a,label):is(.primary,.secondary,.quiet,.finance-icon,.module-filter-trigger,.private-module-tools-trigger,.module-filter-action,.add-food-wide):where(:not(.icon-button,.cover-remove)) {
+ box-sizing:border-box; border-radius:var(--action-radius); font-weight:600;
+ background:var(--action-paper); color:var(--action-ink);
+ border:1px solid var(--action-edge); box-shadow:var(--action-depth);
+}
+[data-space-theme] :is(button,a,label).primary {
+ background:var(--action-fill);color:var(--action-on);border-color:var(--action-fill);
+}
+[data-space-theme] :is(button,a).quiet:where(:not(.icon-button,.cover-remove)) {
+ background:color-mix(in srgb,var(--action-paper) 93%,var(--action-ink));
+ box-shadow:none;
+}
+[data-space-theme] :where(button,a).quiet:where(:not(.icon-button,.cover-remove,.private-module-tools-panel>button,dialog footer button,.form-footer button)) {
+ padding-inline:8px;
+}
+[data-space-theme] a.text-link {
+ color:var(--action-ink);text-decoration:underline;text-underline-offset:3px;
+}
+[data-space-theme] :is(button,a):is(.danger,.organizer-delete,.media-delete,.finance-delete-link,.possessions-danger) {
+ color:var(--action-danger);background:var(--action-warning);border-color:currentColor;
+}
+[data-space-theme] :is(button,a):is(.primary,.secondary,.quiet,.finance-icon,.module-filter-trigger,.private-module-tools-trigger,.module-filter-action,.add-food-wide):disabled {
+ opacity:.55;box-shadow:none;cursor:not-allowed;
+}
+[data-space-theme] :is(button,a,summary):focus-visible {
+ outline:2px solid var(--action-focus);outline-offset:3px;
+}
+@media (hover:hover) {
+ [data-space-theme] :is(button,a):is(.primary,.secondary,.quiet,.finance-icon,.module-filter-trigger,.private-module-tools-trigger,.module-filter-action,.add-food-wide):not(:disabled):hover {
+  outline:1px solid currentColor;outline-offset:-3px;
+ }
+}
+[data-space-theme] button:is(.primary,.secondary,.quiet,.finance-icon,.module-filter-trigger,.private-module-tools-trigger,.module-filter-action,.add-food-wide):enabled:active {
+ box-shadow:inset 0 2px 3px #0002;
+}
+
+/* Static labels have a flat surface, no control outline or press state.
+   Never style the containing clickable card or filter as a label. */
+[data-space-theme] :is(span,small):is(.record-tag,.food-source-chip,.possession-state,.possession-card-category,.diary-reanalyzing,.nutrient-auto) {
+ box-sizing:border-box;display:inline-flex;align-items:center;gap:4px;
+ max-width:100%;padding:2px 7px;border:0;border-radius:var(--tag-radius);box-shadow:none;
+ background:var(--tag-paper);color:var(--tag-ink);font-size:11px;font-weight:600;line-height:1.5;
+}
+[data-space-theme] :is(span,small):is(.food-source-chip.personal,.possession-state[data-status=active],.nutrient-auto) {
+ background:var(--tag-own-paper);color:var(--tag-own);
+}
+[data-space-theme] :is(span,small):is(.food-source-chip.shared,.possession-state[data-status=sold]) {
+ background:var(--tag-share-paper);color:var(--tag-share);
+}
+[data-space-theme] .possession-card-meta .possession-card-category {display:inline-block;vertical-align:middle}
+[data-space-theme] :is(.media-status,.day-goal-footer>small,.possession-rate-note,.food-unit-equivalence) {
+ background:none;border:none;box-shadow:none;color:var(--muted);font-weight:400;
+}
+@media(max-width:360px) {
+ [data-space-theme] span.food-source-chip {padding-inline:5px}
+}
+
+/* Keep clear affordances even when a theme has its own dialog button rules. */
+[data-space-theme] .meal-settings-row button.secondary {
+ background:var(--action-paper);border:1px solid var(--action-edge);color:var(--action-ink);
+ border-radius:var(--action-radius);box-shadow:var(--action-depth);
+}
+[data-space-theme] button:is(.module-filter-trigger,.private-module-tools-trigger,.quiet)[aria-expanded="true"] {
+ background:var(--action-fill);color:var(--action-on);border-color:var(--action-fill);
+}
+[data-space-theme] .food-picker-list button.food-picker-row>svg:last-child {
+ color:var(--action-ink);background:var(--action-paper);border:1px solid var(--action-edge);
+ border-radius:var(--action-radius);box-sizing:content-box;padding:4px;
+}
+[data-space-theme] small.nutrient-auto {padding:0 3px;font-size:10px}
+[data-space-theme] small.diary-reanalyzing {max-width:68px}
+[data-space-theme] :is(button,a).primary:not(:disabled):hover {background:var(--action-fill);color:var(--action-on)}

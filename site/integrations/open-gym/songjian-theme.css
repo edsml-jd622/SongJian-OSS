@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+   Web-only presentation. Do not write these tokens into the synced profile:
+   the official phone app keeps its own theme and accent preferences. */
+html:root[data-theme]{
+ --bg:#f7f9f7;--bg-el:#f8faf9;--surface:#fff;--surface-2:#edf2ee;--surface-3:#e2eae4;
+ --surface-raised:#fff;--raised-line:#dbe5de;
+ --label:#24372e;--label-2:#63796d;--label-3:#8b9c92;--label-4:#c0ccc4;--label-dim:#63796d;
+ --sep:#dbe4dd;--sep-op:#dbe4dd;
+ --acc:#347568;--acc-2:#285c50;--acc-ink:#2b6657;--on-acc:#fff;
+ --acc-soft:#34756814;--acc-line:#34756838;--sat:0px;--sab:0px;
+ --r-card:16px;--r-lg:16px;
+ color-scheme:light;
+}
+html:root body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif}
+html:root #app{max-width:960px;padding-left:24px;padding-right:24px}
+html:root #tabbar{background:#f8faf9f5;border-color:#dbe4dd;padding-left:max(12px,calc((100% - 760px)/2));padding-right:max(12px,calc((100% - 760px)/2))}
+html:root #tabbar button{min-height:48px}
+html:root #tabbar button.start .cir{box-shadow:0 4px 16px #34756825}
+html:root .conn-bar{background:var(--bg)}
+@media(max-width:700px){html:root #app{padding-left:16px;padding-right:16px}}

@@ -1,0 +1,14 @@
+/* Keep touch form controls readable without triggering focus zoom on iOS.
+   Loaded after feature styles so compact field styles cannot reduce this size.
+   Browser pinch zoom remains available. */
+@layer mobile-input-safety {
+  @media (max-width: 900px), (any-pointer: coarse) {
+    input,
+    textarea,
+    select,
+    [contenteditable="true"] {
+      /* Layered important rules take precedence over feature overrides. */
+      font-size: max(16px, 1em) !important;
+    }
+  }
+}

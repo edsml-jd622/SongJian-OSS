@@ -1,0 +1,27 @@
+{
+  "name": "songjian-open-gym",
+  "main": "./integrations/open-gym/worker.ts",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "OPEN_GYM_SPACES": "{\"owner\":{\"database\":\"DB\",\"bucket\":\"BUCKET\"}}"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "songjian-local",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "songjian-local"
+    }
+  ]
+}

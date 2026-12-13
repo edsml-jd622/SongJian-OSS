@@ -1,0 +1,9 @@
+'use client';
+import { UiText, LocalizedControl } from '@/components/language';
+import { useState } from 'react';
+import { SubmitButton } from './motion';
+export default function WorkoutEnergy({id,energy,onSaved}:{id:string;energy?:number;onSaved:()=>Promise<void>}) {
+ const [editing,setEditing]=useState(false),[value,setValue]=useState(energy?.toString()??''),[state,setState]=useState('idle'),[error,setError]=useState('');
+ async function save(e:React.FormEvent){e.preventDefault();if(state==='loading')return;setState('loading');setError('');try{const response=await fetch('/api/records/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({energyKcal:value===''?null:Number(value)})});const body=await response.json() as {error?:string};if(!response.ok)throw new Error(body.error||'保存失败');await onSaved();setEditing(false);setState('idle');}catch(e){setError((e as Error).message);setState('error');}}
+ return <div className="workout-energy"><p><UiText text="运动消耗："/>{<UiText text={energy===undefined?'未填写':energy+' kcal'}/>}</p>{editing?<form onSubmit={save}><label><UiText text="运动消耗（kcal）"/><LocalizedControl as="input" type="number" inputMode="decimal" min="0" max="100000" step="any" value={value} onChange={e=>setValue(e.target.value)} placeholder="填写手表或运动 App 的数值" disabled={state==='loading'}/></label><small><UiText text="留空可清除数值；未完成训练不会计入看板。"/></small>{error&&<p role="alert">{<UiText text={error}/>}</p>}<div className="inline-actions"><LocalizedControl as={SubmitButton} state={state} label="保存消耗"/><button type="button" className="quiet" disabled={state==='loading'} onClick={()=>setEditing(false)}><UiText text="取消"/></button></div></form>:<button className="quiet" onClick={()=>{setValue(energy?.toString()??'');setError('');setEditing(true);}}> {<UiText text={energy===undefined?'补录运动消耗':'修改运动消耗'}/>}</button>}</div>;
+}

@@ -1,0 +1,27 @@
+name: Bug report / 问题反馈
+description: Report a reproducible issue using synthetic data
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请勿粘贴个人记录、数据库、域名、令牌、Cookie 或邀请码。安全问题请参阅 SECURITY.md。
+        Use synthetic data only. Follow SECURITY.md for vulnerabilities.
+  - type: input
+    id: version
+    attributes:
+      label: Version and environment / 版本与运行环境
+      placeholder: Node version, browser and OS, local or deployed
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results / 预期与实际表现
+    validations:
+      required: true

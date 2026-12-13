@@ -1,0 +1,6 @@
+CREATE TABLE api_costs(
+ id TEXT PRIMARY KEY,space TEXT NOT NULL,day TEXT NOT NULL,kind TEXT NOT NULL,reason TEXT NOT NULL,
+ model TEXT NOT NULL,held INTEGER NOT NULL,micros INTEGER,state TEXT NOT NULL,created INTEGER NOT NULL
+);
+CREATE INDEX api_costs_day ON api_costs(day,space);
+CREATE TABLE api_limits(space TEXT PRIMARY KEY,daily INTEGER NOT NULL,monthly INTEGER NOT NULL);

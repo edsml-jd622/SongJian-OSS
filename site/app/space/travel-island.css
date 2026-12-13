@@ -1,0 +1,114 @@
+/* Travel uses the signed-in island palette for both map and planner views. */
+[data-space-theme="animal-island"] :is(.travel-module,.travel-planner,.travel-dialog) {
+ --space-panel: var(--animal-paper);
+ --space-line: var(--animal-border);
+ --space-soft: var(--animal-primary-bg);
+ --space-muted: var(--animal-text-body);
+ color: var(--animal-text);
+}
+
+[data-space-theme="animal-island"] :is(.travel-heading h2,.travel-planner > .travel-plan-head > h2) {
+ width: fit-content;
+ max-width: 100%;
+ padding: .22em .64em .28em;
+ background: linear-gradient(172deg, #f8dfa2 0 23%, #efd099 24% 27%, #f7d696 28% 76%, #edc584 77% 80%, #f6d49a 81%);
+ border: 1px solid #b68a53;
+ border-radius: 12px 10px 13px 10px;
+ box-shadow: 0 3px 0 #b9956280;
+ color: #67401f;
+ font-weight: 850;
+ line-height: 1.24;
+}
+
+[data-space-theme="animal-island"] .travel-heading h2 { padding-inline: .48em; }
+[data-space-theme="animal-island"] .travel-heading li {
+ padding: 3px clamp(4px, 1.4vw, 8px);
+ border: 1px solid #bfcda3;
+ border-radius: var(--animal-pill);
+ background: var(--animal-lawn);
+ color: #455937;
+}
+[data-space-theme="animal-island"] .travel-heading strong { color: var(--animal-deep); }
+
+[data-space-theme="animal-island"] :is(.travel-card,.travel-plan-card,.travel-module .travel-results,.travel-plan-save) {
+ border-radius: var(--animal-radius-lg);
+ background-color: var(--animal-paper);
+ border-color: var(--animal-border);
+ box-shadow: var(--animal-card-shadow);
+}
+[data-space-theme="animal-island"] .travel-plan-save { background: var(--animal-lawn); }
+[data-space-theme="animal-island"] .travel-plan-ai { background: #eff6de; }
+[data-space-theme="animal-island"] .travel-plan-ai h3 { color: var(--animal-deep); }
+
+[data-space-theme="animal-island"] :is(.travel-module,.travel-planner,.travel-dialog) :is(input:not([type="checkbox"]),select,textarea) {
+ background: var(--animal-paper);
+ color: var(--animal-text);
+ border-color: #b9a889;
+ border-radius: var(--animal-radius);
+}
+[data-space-theme="animal-island"] :is(.travel-module,.travel-planner,.travel-dialog) :is(input,textarea)::placeholder { color: #78674e; }
+[data-space-theme="animal-island"] .travel-check input { accent-color: var(--animal-deep); }
+
+[data-space-theme="animal-island"] :is(.travel-card,.travel-timeline) small { color: var(--animal-text-body); }
+[data-space-theme="animal-island"] .travel-plan-list [aria-pressed="true"] {
+ background: var(--animal-primary-bg);
+ border-color: #93bca9;
+ color: var(--animal-deep);
+ font-weight: 800;
+}
+[data-space-theme="animal-island"] .travel-day-list .primary { margin-block-end: 4px; }
+[data-space-theme="animal-island"] :is(.travel-timeline > ol>li,.travel-stop-editor,.travel-ai-review) { border-color: var(--animal-border); }
+[data-space-theme="animal-island"] .travel-timeline ol>li[data-selected="true"] {
+ background: var(--animal-primary-bg);
+ border-radius: var(--animal-radius);
+}
+[data-space-theme="animal-island"] .travel-stop-clock {
+ align-self: start;
+ margin-block-start: 3px;
+ padding: 4px 6px;
+ border-radius: 9px;
+ background: #f1e6c9;
+ color: #604620;
+}
+[data-space-theme="animal-island"] .travel-timeline .travel-stop-name { background: transparent; }
+[data-space-theme="animal-island"] .travel-planner .travel-plan-actions .quiet { padding-inline: 8px; }
+[data-space-theme="animal-island"] .travel-time-notes { background: #fff0c6; color: #684621; }
+[data-space-theme="animal-island"] :is(.travel-plan-status,.travel-ai-change small) { color: var(--animal-deep); }
+
+[data-space-theme="animal-island"] .travel-map-frame {
+ border: 2px solid #91ae86;
+ border-radius: var(--animal-radius-lg);
+ background: #b6e0da;
+ box-shadow: 0 4px 0 #7e9c714d, 0 8px 14px #486b4e1f;
+}
+[data-space-theme="animal-island"] :is(.travel-map-reset,.travel-map-notice,.travel-map .maplibregl-ctrl-group) {
+ background: var(--animal-paper);
+ border: 1px solid #b9a682;
+ border-radius: 11px;
+ color: var(--animal-text);
+ box-shadow: 0 2px 0 #aa987160;
+}
+[data-space-theme="animal-island"] .travel-map-frame .travel-map .maplibregl-ctrl-top-right button {
+ inline-size: 42px;
+ min-block-size: 42px;
+}
+[data-space-theme="animal-island"] .travel-map .maplibregl-ctrl-attrib {
+ background-color: #fffdf4ef;
+ color: #4e4a31;
+}
+
+[data-space-theme="animal-island"] .travel-dialog {
+ border-color: var(--animal-border);
+ border-radius: var(--animal-radius-lg);
+ background: var(--animal-paper);
+ box-shadow: 0 5px 0 #6b593e99, 0 12px 56px #13281c4d;
+}
+[data-space-theme="animal-island"] .travel-dialog header {
+ background: #f4e4bc;
+ border-color: var(--animal-border);
+}
+[data-space-theme="animal-island"] .travel-dialog footer {
+ background: var(--animal-paper);
+ border-color: var(--animal-border);
+}
+[data-space-theme="animal-island"] .travel-dialog footer .primary { margin-block-end: 4px; }

@@ -1,0 +1,42 @@
+.meal-tools{align-items:center;margin:0 0 24px;gap:20px}
+.meal-intake-summary{display:grid;gap:7px;min-width:0;color:var(--ink)}
+.meal-intake-summary>span{font-size:12px;color:var(--muted)}
+.meal-intake-summary>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.meal-intake-summary b{font-size:34px;line-height:1.1;font-weight:550;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.meal-intake-summary>div>span{font-size:12px;color:var(--muted)}
+.meal-intake-summary small{font-size:12px;color:var(--muted);margin-left:8px;white-space:nowrap}
+.record-filter-group{margin-bottom:20px}
+.record-filter-shell{position:relative;height:44px;isolation:isolate}
+.record-list-heading{position:absolute;left:0;top:12px;margin:0;transition:opacity 160ms;white-space:nowrap}
+.record-list-heading small{margin-left:10px;font-size:10px;background:#e6ecef;color:#5d7180;border-radius:7px;padding:4px 7px;vertical-align:middle}
+.is-open .record-list-heading{opacity:0;pointer-events:none}
+.record-filter-surface{position:absolute;right:0;top:0;width:44px;height:44px;border:1px solid #b4c7c175;border-radius:22px;background:#ffffffa6;box-shadow:0 3px 12px #335e5310;overflow:hidden;box-sizing:border-box;will-change:width,height;z-index:1}
+.record-filter-content{position:relative;box-sizing:border-box;padding:62px 18px 16px;opacity:0;visibility:hidden;transition:opacity 130ms,visibility 0s 130ms}
+.is-open .record-filter-content{opacity:1;visibility:visible;transition:opacity 200ms 160ms,visibility 0s}
+.record-filter-title{position:absolute;top:21px;left:18px;font-size:13px;font-weight:550;color:var(--ink)}
+.record-filter-inputs{display:grid;gap:16px;min-width:0}
+.record-filter-toggle{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;color:#486f62;border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:2}
+.record-filter-toggle:hover{background:#8ebba317}
+.record-filter-toggle:focus-visible{outline:2px solid #548473;outline-offset:-4px}
+.record-filter-toggle>svg{grid-area:1/1;transition:transform 240ms,opacity 160ms}
+.filter-close-icon{opacity:0;transform:rotate(-70deg) scale(.65)}
+.is-open .filter-search-icon{opacity:0;transform:rotate(70deg) scale(.65)}
+.is-open .filter-close-icon{opacity:1;transform:rotate(0) scale(1)}
+.filter-active-dot{position:absolute;right:7px;top:7px;width:7px;height:7px;border-radius:50%;background:#4f8d75;border:1px solid #f8faf7}
+.record-filter-content .record-filter-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.record-filter-content .record-filter-fields label{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;font-size:11px;color:var(--muted);overflow:hidden}
+.record-filter-content .record-filter-fields label:last-child:nth-child(odd){grid-column:1/-1}
+.record-filter-content .record-filter-fields input,.record-filter-content .record-filter-fields select{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-inline-size:0;inline-size:100%;padding:11px 12px;border-radius:11px;background:#ffffff96;min-height:44px;font:inherit;font-size:14px}
+.record-filter-fields input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+.record-filter-fields input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+.record-filter-content .record-search{min-width:0;border-radius:12px;background:#ffffff85}
+.record-filter-content .record-search input{box-sizing:border-box}
+.record-filter-content .filter-summary{margin:0;min-height:32px;gap:12px;font-size:11px}
+.record-filter-content .filter-summary button{font-size:11px;min-height:32px;white-space:nowrap}
+.record-filter-content .filter-summary button:disabled{opacity:.35;cursor:default}
+.record-filter-content .form-error{margin:0;font-size:12px}
+.collapsed-filter-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:11px;color:var(--muted)}
+.collapsed-filter-summary button{font-size:11px;min-height:32px}
+@media(max-width:640px){.meal-tools{gap:16px;margin-bottom:22px}.meal-intake-summary b{font-size:31px}.meal-intake-summary>span{font-size:11px}.meal-intake-summary small{font-size:11px;margin-left:6px}.record-filter-group{margin-bottom:16px}.record-filter-content{padding:60px 15px 14px}.record-filter-title{left:15px}.record-filter-content .record-filter-fields input,.record-filter-content .record-filter-fields select,.record-filter-content .record-search input{font-size:16px}.record-filter-content .record-filter-fields{gap:14px}.record-filter-content .filter-summary button{min-height:40px}}
+@media(max-width:440px){.record-filter-content .record-filter-fields{grid-template-columns:minmax(0,1fr)}.record-filter-content .record-filter-fields label:last-child:nth-child(odd){grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.record-list-heading,.record-filter-content,.record-filter-toggle>svg,.is-open .record-filter-content{transition:none}}

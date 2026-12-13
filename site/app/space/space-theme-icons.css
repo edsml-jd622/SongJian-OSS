@@ -1,0 +1,72 @@
+/* Theme artwork uses the site's own navigation metaphors. Labels stay the primary cues. */
+.space-theme-icon {
+ display: inline-grid;
+ inline-size: 28px;
+ block-size: 28px;
+ flex: none;
+ place-items: center;
+ font-style: normal;
+ line-height: 1;
+}
+.space-theme-icon svg { inline-size: 70%; block-size: 70%; }
+[data-space-theme="animal-island"] .space-theme-icon {
+ --tile: #dceccd;
+ --tile-ink: #466641;
+ background: linear-gradient(155deg, #ffffff5c, transparent 58%), var(--tile);
+ color: var(--tile-ink);
+ border: 1px solid color-mix(in srgb,var(--tile-ink) 22%,var(--tile));
+ border-radius: 9px 11px 9px 11px;
+ box-shadow: inset 0 -2px color-mix(in srgb,var(--tile-ink) 13%,transparent);
+}
+[data-space-theme="animal-island"] .space-theme-icon:is([data-icon-slot="meal"],[data-icon-slot="diary"],[data-icon-slot="photo"]) { --tile: #f9d8c3; --tile-ink: #884932; }
+[data-space-theme="animal-island"] .space-theme-icon:is([data-icon-slot="finance"],[data-icon-slot="calendar"],[data-icon-slot="stats"],[data-icon-slot="tasks"]) { --tile: #fae5a9; --tile-ink: #795a24; }
+[data-space-theme="animal-island"] .space-theme-icon:is([data-icon-slot="fitness"],[data-icon-slot="subscriptions"],[data-icon-slot="foods"]) { --tile: #cdeae8; --tile-ink: #246163; }
+[data-space-theme="animal-island"] .space-theme-icon:is([data-icon-slot="journal"],[data-icon-slot="library"],[data-icon-slot="records"],[data-icon-slot="book"],[data-icon-slot="movie"],[data-icon-slot="music"],[data-icon-slot="game"]) { --tile: #e9dff0; --tile-ink: #614477; }
+[data-space-theme="animal-island"] .space-theme-icon:is([data-icon-slot="assistant"],[data-icon-slot="recall"]) { --tile: #f4d7df; --tile-ink: #86445d; }
+[data-space-theme="animal-island"] .space-theme-icon[data-icon-slot="brand"] { border-radius: 13px 5px 13px 5px; }
+[data-space-theme="animal-island"] .space-theme-icon.island-item-icon {
+ background: none;
+ border: 0;
+ box-shadow: none;
+}
+.space-modules .island-item-icon { inline-size: 30px; block-size: 30px; }
+.meal-nav-capsule .island-item-icon,
+.space-account .island-item-icon { inline-size: 25px; block-size: 25px; }
+.daily-share-trigger .island-item-icon { inline-size: 19px; block-size: 19px; }
+.island-item-icon > img {
+ display: block;
+ inline-size: 100%;
+ block-size: 100%;
+}
+
+[data-space-theme="hyrule"] .space-theme-icon {
+ --emblem: #9adeee;
+ background:
+  linear-gradient(var(--emblem),var(--emblem)) 2px 2px / 4px 1px no-repeat,
+  linear-gradient(var(--emblem),var(--emblem)) right 2px bottom 2px / 4px 1px no-repeat,
+  linear-gradient(145deg,#263c44,#14232a);
+ color: var(--emblem);
+ border: 1px solid #64929c68;
+ border-radius: 3px;
+ box-shadow: inset 0 0 0 2px #101b2378;
+}
+[data-space-theme="hyrule"] .space-theme-icon:is([data-icon-slot="brand"],[data-icon-slot="finance"],[data-icon-slot="journal"],[data-icon-slot="recall"],[data-icon-slot="calendar"]) {
+ --emblem: #efd18a;
+ border-color: #b69a616b;
+}
+[data-space-theme="hyrule"] :is([aria-current="page"],.space-brand,.assistant-launch) > .space-theme-icon {
+ border-color: color-mix(in srgb,var(--emblem) 65%,transparent);
+ box-shadow: inset 0 0 7px #a3e2ff2b, 0 0 8px #71d6ef33;
+}
+
+.space-brand > .space-theme-icon, .assistant-intro-mark > .space-theme-icon { inline-size: 34px; block-size: 34px; }
+.assistant-reply-mark > .space-theme-icon { inline-size: 23px; block-size: 23px; }
+.meal-nav-add-circle > .space-theme-icon { inline-size: 32px; block-size: 32px; }
+@media (max-width: 430px) {
+ .space-modules .space-theme-icon { inline-size: 25px; block-size: 25px; }
+ .space-modules .island-item-icon { inline-size: 27px; block-size: 27px; }
+}
+
+@media(max-width: 360px) {
+ .space-modules .island-item-icon { inline-size: 22px; block-size: 22px; }
+}

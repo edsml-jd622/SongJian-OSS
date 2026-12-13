@@ -1,0 +1,11 @@
+松间基础食物库 · 2026-12-14
+本资料包含卫生福利部食品药物管理署提供之「食品營養成分資料集」，依据政府资料开放授权条款第 1 版使用。
+https://data.gov.tw/dataset/8543
+https://data.gov.tw/license
+简体转换、别名、每 100 克数据合并和缺项筛选由松间完成。原机关不为衍生资料背书。
+USDA Agricultural Research Service. FoodData Central, SR Legacy, April 2018. CC0.
+https://fdc.nal.usda.gov/download-datasets/
+常用食品中文名由松间整理，单位重量为近似值。米饭一碗按 150 克估算，可改为实际克数。
+包装商品仅依用户提供的条码按需查询，数据来源 Open Food Facts，ODbL。
+https://world.openfoodfacts.org/data
+条码识别使用 @zxing/library 0.21.3 及 ts-custom-error，见 food-scan-LICENSE.txt 与 food-scan-error-LICENSE.txt。

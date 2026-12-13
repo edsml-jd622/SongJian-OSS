@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>松间 · SongJian</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f1;color:#183c34;font:16px/1.6 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:28px 4vw}header,nav,div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}strong{font-size:24px}small{color:#46665f}h1{font-size:clamp(24px,4vw,40px);letter-spacing:-.04em;margin:.8em 0 .2em}p{margin:.2em 0 1.3em}nav{justify-content:space-between}button{cursor:pointer;border:1px solid #a4c0b8;border-radius:24px;background:transparent;color:inherit;min-height:44px;font:inherit;padding:7px 16px}button[aria-pressed=true]{color:white;background:#226353;border-color:#226353}figure{margin:22px auto}figure img{display:block;margin:auto;border-radius:16px;box-shadow:0 12px 42px #1d42351c;max-width:100%;height:auto}button:focus-visible{outline:3px solid #ac6517}a{color:#226353}
+video{display:block;width:100%;max-width:860px;border-radius:16px;margin:14px auto}summary{cursor:pointer;padding:12px 0;font-weight:600}footer{display:flex;flex-wrap:wrap;gap:18px}footer a{padding:12px 0}button{padding-inline:12px}figure img{max-height:78vh}a:focus-visible,summary:focus-visible{outline:3px solid #ac6517}
+@media(prefers-reduced-motion:no-preference){figure img{animation:show .2s ease-out}@keyframes show{from{opacity:.4;transform:translateY(4px)}}}
+</style>
+<main><header><div><img src="../../site/public/favicon.svg" alt="" width="34"><strong>松间</strong></div><button id="language">English</button></header>
+<h1></h1><p></p>
+<nav><div><button data-section="overview"></button><button data-section="meal"></button></div><div><button data-width="1280"></button><button data-width="390"></button></div></nav>
+<figure><img id="screen" alt=""></figure>
+<details><summary></summary><video controls muted playsinline preload="none" data-src="SongJian.webm"></video></details>
+<footer><a href="../../demo/public/index.html"></a><a href="../../README.md"></a></footer></main>
+<script>
+const $=s=>document.querySelector(s);
+let en=location.hash==='#en',section='overview',width=innerWidth<620?'390':'1280';
+function render(){
+ const t=(zh,us)=>en?us:zh;
+ document.documentElement.lang=t('zh-CN','en');
+ $('#language').textContent=t('English','中文');
+ $('h1').textContent=t('从一顿早餐，看见今天的生活。','Start the day with breakfast.');
+ $('p').textContent=t('切换总览和饮食，查看手机或桌面截图。数据均为虚构，可离线浏览。','Explore the dashboard and meal log on mobile or desktop. Screenshots use Chinese labels and fictional data. Everything runs offline.');
+ $('nav').setAttribute('aria-label',t('选择预览','Preview options'));
+ const labels={overview:t('总览','Overview'),meal:t('饮食','Meals'),1280:t('桌面','Desktop'),390:t('手机','Mobile')};
+ for(const b of document.querySelectorAll('nav button')){
+  b.textContent=labels[b.dataset.section||b.dataset.width];
+  b.setAttribute('aria-pressed',String(b.dataset.section===section||b.dataset.width===width));
+  b.onclick=()=>{section=b.dataset.section||section;width=b.dataset.width||width;render()};
+ }
+ const img=$('#screen');
+ img.src=section+width+'.png';img.alt=labels[section]+' · '+labels[width];
+ $('summary').textContent=t('观看演示短片','Watch a short walkthrough');
+ $('footer a').textContent=t('试用交互演示','Try the interactive demo');
+ $('footer a:last-child').textContent=t('查看安装说明','Installation guide');
+ $('footer a:last-child').href=t('../../README.md','../../README.en.md');
+}
+$('#language').onclick=()=>{en=!en;render()};
+$('details').ontoggle=()=>{const video=$('video');if(!$('details').open)video.pause();else if(!video.hasAttribute('src'))video.src=video.dataset.src};
+render();
+</script></html>

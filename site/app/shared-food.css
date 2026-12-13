@@ -1,0 +1,73 @@
+.shared-food-library { display: grid; gap: 14px; margin-top: 16px; }
+.shared-food-library h2, .shared-food-library h3 { margin: 0; overflow-wrap: anywhere; }
+.shared-food-library h2 { font-size: 20px; }
+.shared-food-library h3 { font-size: 14px; }
+.shared-food-heading, .shared-food-invite, .shared-food-row-actions {
+ display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.shared-food-heading button, .shared-food-row-actions button, .shared-food-invite button { min-height: 44px; }
+.shared-food-list { display: grid; gap: 4px; }
+.shared-food-row {
+ display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px;
+ padding: 8px 10px; text-align: start; color: var(--ink); background: transparent;
+ border: 0; border-bottom: 1px solid #a7beb25c;
+}
+button.shared-food-row:hover, button.shared-food-row[aria-pressed=true] { background: #79a38e26; border-radius: 8px; }
+.shared-food-row > svg { flex: none; }
+.shared-food-row .food-card-copy { min-width: 0; overflow-wrap: anywhere; }
+.shared-food-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.shared-food-title h2 { min-width: 0; }
+.shared-food-member-button { flex: none; min-height: 40px; padding: 6px 10px; font-size: 12px; gap: 5px; }
+.shared-food-count { color: #28614a; background: #8eae9a40; border-radius: 99px; padding: 1px 6px; }
+.shared-food-library > .tabs, .shared-picker-tabs > .tabs { margin: 0; }
+.shared-food-grid { margin-top: 0; gap: 10px; }
+.shared-food-grid .food-library-card { padding: 12px; align-items: center; }
+.shared-food-grid .food-library-card > .food-library-actions { align-self: center; }
+.shared-food-members .food-notice, .shared-food-members .form-error { margin: 0 0 8px; }
+.shared-food-invite { align-items: end; margin-block: 8px; }
+.shared-food-invite label, .shared-food-form > label, .shared-food-source label { display: grid; gap: 6px; }
+.shared-food-invite label { flex: 1 1 220px; min-width: 0; }
+.shared-food-invite input, .shared-food-source select { width: 100%; min-width: 0; min-height: 44px; }
+.food-sheet.shared-food-sheet {
+ inset: 0; width: min(460px, calc(100% - 32px)); height: fit-content; min-height: 0;
+ max-height: min(540px, calc(100dvh - 32px)); margin: auto;
+}
+.shared-food-sheet > form { height: auto; }
+.shared-food-sheet .food-sheet-heading { padding: 12px 16px; gap: 10px; }
+.shared-food-sheet .food-sheet-heading h2 { margin: 0; font-size: 18px; line-height: 1.3; }
+.shared-food-sheet .food-sheet-heading .icon-button { flex: none; width: 44px; height: 44px; }
+.shared-food-sheet .shared-food-form {
+ display: flex; flex: 0 1 auto; flex-direction: column; gap: 8px;
+ overflow: hidden; padding: 12px 16px;
+}
+.shared-food-sheet .shared-food-form > label { flex: none; margin: 0; }
+.food-sheet.shared-food-sheet .shared-food-search {
+ display: flex; align-items: center; flex-direction: row; height: 44px; min-height: 44px; margin: 0;
+}
+.food-sheet.shared-food-sheet .shared-food-search input { height: 42px; }
+.shared-food-results { min-height: 0; max-height: min(36dvh, 288px); overflow-y: auto; overscroll-behavior: contain; }
+.shared-food-results:empty { display: none; }
+.shared-food-results > .muted { margin: 0; padding: 7px 4px; }
+.shared-food-results .shared-food-row { min-height: 44px; padding: 5px 9px; }
+.shared-food-results .food-card-copy { gap: 1px; }
+.shared-food-results .shared-food-row[aria-pressed=true] > svg { color: #396f58; }
+.food-sheet.shared-food-sheet .form-footer { justify-content: flex-end; padding: 9px 16px; }
+.shared-food-sheet .form-footer .primary { min-height: 44px; }
+@media (max-width: 640px) {
+ .food-sheet.shared-food-sheet {
+  inset: auto 0 0; width: 100%; margin: 0;
+  max-height: min(520px, calc(100dvh - 16px - env(safe-area-inset-top, 0px)));
+ }
+ .shared-food-sheet .food-sheet-heading { padding-top: 15px; }
+ .food-sheet.shared-food-sheet .form-footer { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+ .shared-food-sheet .form-footer .primary { width: 100%; justify-content: center; }
+}
+.shared-food-source { margin-block: 8px; }
+.shared-preset-portions { display: grid; gap: 0; }
+.shared-preset-portions > label {
+ display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, 95px); align-items: center; gap: 10px;
+ padding: 7px 0; border-bottom: 1px solid #a7beb25c;
+}
+.shared-preset-portions > label > span { overflow-wrap: anywhere; }
+.shared-preset-portions input { width: 100%; min-width: 0; min-height: 44px; text-align: end; }
+.shared-preset-portions + .primary { margin-top: 12px; width: 100%; justify-content: center; }

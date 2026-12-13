@@ -1,0 +1,41 @@
+/* Text actions need a visible touch target, including when the label is only two characters. */
+:is(dialog, [role="dialog"]) :is(
+ footer, .form-footer, .meal-composer-footer, .meal-save-actions, .meal-image-share-actions,
+ .finance-delete, .u250-savebar, .assistant-voice-state
+) {
+ flex-wrap: wrap;
+}
+
+:is(dialog, [role="dialog"]) :is(
+ footer, .form-footer, .meal-composer-footer, .meal-image-share-actions,
+ .finance-delete, .u250-savebar, .assistant-voice-state
+) :is(button, a.primary, a.secondary):not(.icon-button, [aria-label]),
+.photo-source-dialog > button.quiet,
+.photo-editor > header > button,
+.journal-import > header > button.quiet,
+.possessions-dialog > form > header > button.quiet {
+ box-sizing: border-box;
+ min-inline-size: min(80px, 100%);
+ min-block-size: 44px;
+ max-inline-size: 100%;
+ padding-inline: 14px;
+ justify-content: center;
+ text-align: center;
+}
+
+:is(dialog, [role="dialog"]) :is(footer, .form-footer, .meal-composer-footer, .finance-delete) {
+ row-gap: 8px;
+}
+
+[data-space-theme="songjian"] dialog :is(footer, .form-footer, .meal-composer-footer, .finance-delete) button.quiet:not(.icon-button, [aria-label]) {
+ border: 1px solid var(--line);
+ border-radius: 12px;
+ background: var(--paper);
+}
+
+/* The editor title shares a narrow row with text actions at the top. */
+.photo-editor > header > button {
+ min-inline-size: min(72px, 100%);
+ padding-inline: 10px;
+}
+

@@ -1,0 +1,34 @@
+.photo-editor{--photo-ink:#213a30;--photo-line:#dce7df;--photo-surface:#f3f7f3;position:fixed;inset:0;margin:auto;width:min(94vw,650px);max-width:none;max-height:min(90dvh,850px);padding:0;border:1px solid var(--photo-line);border-radius:22px;color:var(--photo-ink);background:#fff;overflow:hidden;box-shadow:0 20px 70px #132d2340}
+.photo-editor[open]{display:flex;flex-direction:column}
+.photo-editor::backdrop{background:#162f27a0}
+.photo-editor :is(button,select){font:inherit;min-height:44px;min-width:44px;max-width:100%;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.photo-editor button:focus-visible,.photo-editor select:focus-visible{outline:2px solid #26765b;outline-offset:2px}
+.photo-editor button:disabled{opacity:.55;cursor:default}
+.photo-editor>header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 15px;border-bottom:1px solid var(--photo-line);flex-shrink:0}
+.photo-editor>header h2{margin:0;font-size:1.125rem;text-align:center}
+.photo-editor>header button{padding:0 13px;border-radius:24px}
+.photo-editor .primary{background:#245e4b;color:#fff;border:1px solid #245e4b}
+.photo-editor .quiet{border:0;background:none;color:var(--photo-ink)}
+.photo-editor-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px clamp(12px,4vw,22px) 18px;display:grid;gap:12px}
+.photo-editor-figure{margin:0;min-width:0}
+.photo-editor-preview{height:clamp(155px,40dvh,390px);background:var(--photo-surface);border:1px solid var(--photo-line);border-radius:15px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo-editor-image{position:relative;display:flex;max-width:100%;max-height:100%;min-width:0}
+.photo-editor-image img{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(153px,calc(40dvh - 2px),388px);object-fit:contain}
+.photo-editor-figure figcaption{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 3px;color:#415e51;font-size:.9rem}
+.photo-editor-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.photo-editor-tools button,.photo-editor-options button{display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--photo-line);border-radius:12px;background:#fff;color:var(--photo-ink);padding:8px}
+.photo-editor-tools button{flex-direction:column;font-size:.875rem;line-height:1.35;overflow-wrap:anywhere}
+.photo-editor button[aria-pressed=true],.photo-editor .secondary{border-color:#b3ccbf;background:#ebf4ef;color:#225540}
+.photo-editor-options{display:grid;justify-items:start;gap:8px;border:1px solid var(--photo-line);border-radius:14px;background:var(--photo-surface);padding:10px 12px;min-width:0}
+.photo-editor-options p,.photo-editor-error{margin:0;overflow-wrap:anywhere;font-size:.88rem}
+.photo-editor-options>div,.photo-editor-options label,.photo-editor-status{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
+.photo-editor-options select{background:white;border:1px solid var(--photo-line);border-radius:8px;color:inherit;padding:4px 8px}
+.photo-editor-error{color:#963d33}
+.photo-editor-reset{display:flex;gap:6px;align-items:center;justify-self:start}
+.photo-editor .photo-editor-marker{position:absolute;inset:0;min-height:0;min-width:0;padding:0;background:none;border:0;border-radius:0;touch-action:manipulation;cursor:crosshair;outline-offset:-2px}
+.photo-editor-marker span{pointer-events:none;position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:22px;height:22px;border:2px solid white;border-radius:50%;color:white;background:#226548;box-shadow:0 1px 4px #0009;font-weight:700}
+.photo-editor-marker .exclude{background:#ab4036}
+.photo-editor-marker .point-cursor{display:none;background:#162f27aa}
+.photo-editor-marker:focus-visible .point-cursor{display:grid}
+.possession-photo-picker img.possession-photo-preview{width:56px;height:56px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid #dce7df}
+@media(max-width:520px){.photo-editor{width:calc(100% - 14px);max-height:calc(100dvh - 18px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border-radius:17px}}

@@ -1,0 +1,88 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "songjian",
+  "main": "./build/standalone-worker.ts",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "WEBSITE_AUTH_ENABLED": "1",
+    "SPACE_CONTROLS": "1"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "songjian-local",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "drizzle"
+    },
+    {
+      "binding": "AUTH_DB",
+      "database_name": "songjian-auth-local",
+      "database_id": "00000000-0000-4000-8000-000000000002",
+      "migrations_dir": "auth-migrations"
+    },
+    {
+      "binding": "SHARED_FOOD_DB",
+      "database_name": "songjian-shared-food-local",
+      "database_id": "00000000-0000-4000-8000-000000000003",
+      "migrations_dir": "shared-food-migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "songjian-local"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "PHOTO_EDITOR_LIMIT",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 2,
+        "period": 60
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PASSWORD_HASHER",
+        "class_name": "PasswordHasher"
+      },
+      {
+        "name": "DIRECT_VOICE",
+        "class_name": "DirectVoice"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "website-auth-hasher-v1",
+      "new_sqlite_classes": [
+        "PasswordHasher"
+      ]
+    },
+    {
+      "tag": "direct-voice-v1",
+      "new_sqlite_classes": [
+        "DirectVoice"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "binding": "OPEN_GYM",
+      "service": "songjian-open-gym"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+/*
+  Content-Security-Policy: default-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'
+  Referrer-Policy: no-referrer
+  Permissions-Policy: microphone=(), camera=(), geolocation=()
+  X-Content-Type-Options: nosniff

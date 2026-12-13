@@ -1,0 +1,56 @@
+
+dialog.member-panel{
+ width:min(94vw,460px);font-size:14px;line-height:1.5;overflow-wrap:anywhere;
+ --member-tint:color-mix(in srgb,var(--action-ink) 6%,var(--paper,#fff));
+ --member-edge:color-mix(in srgb,var(--action-ink) 22%,var(--paper,#fff));
+ --member-round:min(var(--action-radius,12px),14px);
+}
+.member-panel form>header,.member-panel .member-section-title,.member-panel .member-service,.member-panel .member-limit,.member-panel summary{display:flex;align-items:center;gap:7px}
+.member-panel form>header,.member-panel .member-section-title{justify-content:space-between}
+.member-panel form>header{padding:8px 12px 8px 18px}
+.member-panel header .icon-button{width:44px;height:44px;color:var(--action-ink);background:var(--action-paper);border:1px solid var(--member-edge);border-radius:var(--action-radius);display:grid;place-items:center}
+.member-panel .space-nav-settings-body{padding:16px 18px 10px;grid-template-columns:minmax(0,1fr);gap:16px}
+.member-panel .member-profile>label,.member-panel h3{display:block;font-size:15px;font-weight:700;margin:0}
+.member-panel .member-profile select,.member-panel .member-api-cost input,.member-panel input:is([type=number],[type=email]){
+ box-sizing:border-box;width:100%;min-width:0;min-height:44px;height:44px;padding:0 10px;font:inherit;font-size:16px;text-overflow:ellipsis;
+ border:1px solid var(--action-edge);border-radius:var(--member-round);color:inherit;background:var(--paper,#fff)
+}
+.member-panel .member-profile select{display:block;margin-top:7px}
+.member-panel :is(input,select):focus-visible{outline:2px solid var(--action-focus);outline-offset:2px}
+.member-access{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.member-access button{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:44px;padding:0 9px;font:inherit;font-weight:600;color:inherit;background:var(--member-tint);border:1px solid var(--member-edge);border-radius:var(--member-round);cursor:pointer}
+.member-access button span{display:block;flex:none;width:38px;padding:3px;background:#757b82;border-radius:20px;box-sizing:border-box}
+.member-access button span::before{content:"";display:block;background:white;width:18px;height:18px;border-radius:50%}
+.member-access [aria-checked=true] span{background:var(--green,#226859)}
+.member-access [aria-checked=true] span::before{margin-inline-start:auto}
+[data-space-theme=hyrule] .member-access [aria-checked=true] span{background:#15748a}
+.member-panel small,.member-panel .member-cost,.member-panel .member-count,.member-panel .member-limit{font-size:13px;color:var(--muted,#50645c)}
+.member-panel .member-usage{min-width:0;font-variant-numeric:tabular-nums}
+.member-panel .member-meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--member-edge)}
+.member-panel .member-meter>:nth-child(even){justify-self:end}
+.member-panel .member-service svg{color:var(--action-ink)}
+.member-panel .member-count b{color:var(--ink);font-weight:650}
+.member-panel .member-count progress{display:block;width:100%;height:6px;margin:6px 0 0;appearance:none;border:none;border-radius:4px;overflow:hidden;background:var(--member-edge)}
+.member-count progress::-webkit-progress-bar{background:transparent}
+.member-count progress::-webkit-progress-value{background:var(--action-ink);border-radius:4px}
+.member-count progress::-moz-progress-bar{background:var(--action-ink)}
+.member-panel .member-limit input[type=number]{width:76px;padding:0 5px;text-align:center}
+.member-panel summary{min-height:44px;cursor:pointer;color:var(--action-ink);font-size:13px;list-style:none;font-weight:600}
+.member-panel summary::-webkit-details-marker{display:none}
+.member-panel details[open] summary svg{transform:rotate(90deg)}
+.member-panel .member-delete{border-top:1px solid var(--member-edge);margin-top:-16px}
+.member-panel .member-delete summary{color:var(--action-danger)}
+.member-panel .member-delete a{display:inline-flex;align-items:center;min-height:44px}
+.member-panel .member-delete button{min-height:44px;margin:12px 0}
+.member-panel .member-message:empty{display:none}
+.member-panel form>footer{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+@media(max-width:360px){
+ .member-panel .space-nav-settings-body{padding-inline:12px}
+ .member-panel .member-meter,.member-access{column-gap:6px}
+ .member-panel .member-limit{gap:4px}
+ .member-panel .member-limit input[type=number]{width:66px}
+}
+
+.member-api-cost button{min-height:44px;justify-content:center}
+.member-api-cost button[aria-pressed=true]{background:var(--action-fill);color:var(--action-on)}
+.member-panel .member-api-cost summary{height:auto}

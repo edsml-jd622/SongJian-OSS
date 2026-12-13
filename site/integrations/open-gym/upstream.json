@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/DuarteSantos8/openGym",
+  "commit": "4171d3cefa946cfa032b0b28f74cea85a2e28a7b",
+  "version": "1.4.4",
+  "license": "AGPL-3.0",
+  "vendored": [
+    "api/sync-stamps.js",
+    "api/coach/core/",
+    "frontend/src/",
+    "frontend/package.json",
+    "frontend/package-lock.json",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "excluded": [
+    "catalogue/media/",
+    "native app packages",
+    "compiled frontend"
+  ],
+  "localChanges": [
+    "SongJian browser and Worker adapter",
+    "2026-12-19 SongJian frontend manifest and lock updates for Vite 8.4.4, happy-dom 21.0.4 and Capacitor 8.7.1",
+    "Gym visual media excluded",
+    "2026-12-25 SongJian replaced linkedom in Modals and WorkoutScrollAnchor tests with existing happy-dom, using explicit viewport and timer mocks. No runtime changes.",
+    "2026-12-25 SongJian uses happy-dom in six further workout and coach test files, portable paths and line endings in four tests, and a separate Vitest configuration. Browser runtime untouched."
+  ]
+}

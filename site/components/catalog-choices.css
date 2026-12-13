@@ -1,0 +1,31 @@
+.food-picker-actions:has(.catalog-scan){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+.food-picker-actions .catalog-scan,.catalog-tools button,.catalog-tools input,.catalog-tools select,.catalog-facts summary,.catalog-links button{min-height:44px}
+.catalog-facts{font-size:13px;overflow-wrap:anywhere;line-height:1.75;text-align:left}
+.catalog-facts summary{cursor:pointer;line-height:44px}
+.catalog-tools{display:flex;flex-direction:column;gap:12px;min-width:0;overflow-y:auto;overscroll-behavior:contain}
+.catalog-tools>*{flex-shrink:0;min-width:0;max-width:100%}
+.catalog-tools :is(input,select){min-width:0;width:100%;font-size:16px}
+.catalog-tools .catalog-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,26%) 32px 44px;gap:5px;align-items:center;overflow-wrap:anywhere}
+.catalog-links{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.catalog-results .catalog-row,.catalog-tools .catalog-row,.food-picker-list .catalog-row{display:flex;width:100%;text-align:left;gap:10px;align-items:center;min-height:48px;overflow-wrap:anywhere}
+.catalog-row .food-card-copy{flex:1;min-width:0}
+.catalog-row>small{max-width:30%;font-size:11px;color:var(--muted)}
+.catalog-row svg{flex-shrink:0}
+.catalog-tools .primary{position:sticky;bottom:0}
+@media(max-width:600px){
+.food-sheet .food-picker-toolbar:has(.food-picker-search){display:flex;flex-wrap:wrap;gap:4px}
+.food-sheet .food-picker-toolbar>.food-picker-search{order:3;flex:1 0 100%;width:100%}
+.food-sheet .food-picker-toolbar>.food-picker-collapse{margin-left:auto}
+.food-picker-actions:has(.catalog-scan) :is(button,a){padding-inline:3px;font-size:12px}
+}
+
+.food-source-chip{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:600;line-height:1.45;border:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.food-source-chip.personal{color:#18624e;background:#e3f3e9}
+.food-source-chip.shared{color:#644196;background:#f0eafa}
+.food-source-chip.catalog{color:#415e79;background:#e9f0f7}
+.food-picker-list .food-picker-row{width:100%;min-width:0;text-align:left}
+.food-picker-list .food-card-copy{min-width:0;flex:1;overflow-wrap:anywhere}
+.food-picker-list .food-picker-row>svg{flex:none}
+@media(max-width:360px){.food-picker-list .food-picker-row{gap:6px}.food-source-chip{padding:3px 6px}}
+
+.food-portion-modal .portion-quick-options button.secondary[aria-pressed=true]{background:var(--accent,#23695c);color:var(--accent-foreground,#fff);font-weight:600}

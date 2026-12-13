@@ -1,0 +1,131 @@
+/* The dance uses separate cropped layers of each existing character image. */
+.island-dance-part { display: none; }
+
+.island-dancer.island-art--sheep {
+ --dance-image: url('/space-themes/island-pietro.webp');
+ --dance-arm-angle: 48deg;
+ --dance-leg-angle: 24deg;
+}
+.island-dancer.island-art--octopus {
+ --dance-image: url('/space-themes/island-zucker.webp');
+ --dance-arm-angle: 55deg;
+ --dance-leg-angle: 30deg;
+}
+.island-dancer.island-art--cat {
+ --dance-image: url('/space-themes/island-portrait-cat.jpg');
+ --dance-image-size: 339.88% 592.59%;
+ --dance-image-position: 50.60% 16.26%;
+ --dance-arm-angle: 48deg;
+ --dance-leg-angle: 32deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+ .island-villager-portrait .island-dancer {
+  --dance-duration: 3.2s;
+  background-image: none;
+  clip-path: none;
+  animation: island-dance-weight var(--dance-duration) ease-in-out infinite;
+ }
+ .island-dance-part {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: var(--dance-image);
+  background-repeat: no-repeat;
+  background-size: var(--dance-image-size, contain);
+  background-position: var(--dance-image-position, center bottom);
+  clip-path: var(--dance-cut);
+  transform-origin: var(--dance-joint, center);
+ }
+ .island-dance-part[data-part^="arm-"] {
+  --dance-angle: var(--dance-arm-angle);
+  animation: island-dance-wave var(--dance-duration) ease-in-out infinite;
+ }
+ .island-dance-part[data-part^="feet-"] {
+  --dance-angle: var(--dance-leg-angle);
+  animation: island-dance-step var(--dance-duration) ease-in-out infinite;
+ }
+ .island-dance-part[data-part$="-right"] {
+  --dance-arm-angle: -48deg;
+  --dance-leg-angle: -24deg;
+  animation-delay: calc(var(--dance-duration) / -2);
+ }
+ .island-art--octopus [data-part$="-right"] { --dance-arm-angle: -55deg; --dance-leg-angle: -30deg; }
+ .island-art--cat [data-part$="-right"] { --dance-leg-angle: -32deg; }
+
+ .island-art--sheep [data-part="body"] {
+  --dance-cut: polygon(0 0,100% 0,100% 46%,76% 48%,71% 55%,76% 62%,83% 68%,88% 76%,85% 82%,77% 86%,67% 90%,52% 91%,38% 90%,24% 87%,15% 82%,12% 76%,18% 69%,25% 63%,29% 55%,23% 48%,0 46%);
+ }
+ .island-art--sheep [data-part="arm-left"] {
+  --dance-cut: polygon(25% 46%,32% 51%,31% 57%,25% 65%,18% 70%,6% 69%,4% 65%,9% 58%,16% 51%);
+  --dance-joint: 27% 51%;
+ }
+ .island-art--sheep [data-part="arm-right"] {
+  --dance-cut: polygon(75% 46%,84% 51%,92% 58%,96% 65%,94% 69%,82% 70%,75% 65%,69% 57%,68% 51%);
+  --dance-joint: 73% 51%;
+ }
+ .island-art--sheep [data-part="feet-left"] { --dance-cut: polygon(32% 85%,46% 86%,47% 100%,31% 100%); --dance-joint: 40% 87%; }
+ .island-art--sheep [data-part="feet-right"] { --dance-cut: polygon(54% 86%,68% 85%,69% 100%,53% 100%); --dance-joint: 60% 87%; }
+
+ .island-art--octopus [data-part="body"] {
+  --dance-cut: polygon(0 0,100% 0,100% 61%,74% 63%,72% 69%,65% 73%,70% 84%,63% 87%,51% 88%,35% 87%,30% 84%,35% 73%,27% 69%,26% 63%,0 61%);
+ }
+ .island-art--octopus [data-part="arm-left"] {
+  --dance-cut: polygon(33% 67%,41% 72%,36% 77%,30% 81%,20% 88%,14% 84%,17% 79%,25% 73%);
+  --dance-joint: 34% 72%;
+ }
+ .island-art--octopus [data-part="arm-right"] {
+  --dance-cut: polygon(67% 67%,75% 73%,83% 79%,86% 84%,80% 88%,70% 81%,64% 77%,59% 72%);
+  --dance-joint: 66% 72%;
+ }
+ .island-art--octopus [data-part="feet-left"] { --dance-cut: polygon(36% 83%,51% 83%,50% 100%,24% 100%,26% 91%,31% 88%); --dance-joint: 44% 85%; }
+ .island-art--octopus [data-part="feet-right"] { --dance-cut: polygon(49% 83%,64% 83%,69% 88%,74% 91%,76% 100%,50% 100%); --dance-joint: 56% 85%; }
+
+ .island-art--cat [data-part="body"] {
+  --dance-cut: polygon(31% 29%,41% 9%,45% 3%,49% 14%,52% 23%,57% 24%,67% 8%,71% 4%,73% 9%,76% 27%,77% 36%,79% 43%,79% 48%,77% 55%,69% 61%,56% 62%,59% 70%,63% 82%,60% 86%,55% 89%,40% 90%,35% 89%,30% 87%,32% 80%,36% 74%,39% 66%,38% 62%,32% 61%,28% 57%,24% 53%,23% 48%,23% 44%,25% 37%,29% 33%);
+ }
+ .island-art--cat [data-part="arm-left"] {
+  --dance-cut: polygon(37% 64%,41% 67%,38% 73%,31% 76%,25% 79%,22% 78%,22% 74%,27% 70%,32% 66%);
+  --dance-joint: 37% 67%;
+ }
+ /* Reflect the sleeve pixels from the source pose around the center of the dress. */
+ .island-art--cat [data-part="arm-right"] {
+  --dance-arm-angle: -48deg;
+  --dance-joint: 58% 67%;
+  --dance-cut: polygon(58% 64%,54% 67%,57% 73%,64% 76%,70% 79%,73% 78%,73% 74%,68% 70%,63% 66%);
+  background-image: none;
+ }
+ .island-art--cat [data-part="arm-right"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--dance-image) var(--dance-image-position) / var(--dance-image-size) no-repeat;
+  transform: translateX(-5%) scaleX(-1);
+ }
+ .island-art--cat [data-part="feet-left"] {
+  --dance-cut: polygon(38% 85%,47% 86%,48% 95%,47% 99%,42% 100%,40% 97%);
+  --dance-joint: 44% 89%;
+ }
+ .island-art--cat [data-part="feet-right"] {
+  --dance-cut: polygon(48% 85%,57% 85%,59% 97%,54% 100%,50% 98%);
+  --dance-joint: 53% 89%;
+ }
+}
+
+@keyframes island-dance-weight {
+ 0%, 50%, 100% { transform: none; }
+ 22% { transform: translateY(-2px) rotate(-3deg); }
+ 72% { transform: translateY(-2px) rotate(3deg); }
+}
+@keyframes island-dance-wave {
+ 0%, 50%, 100% { transform: none; }
+ 15%, 36% { transform: rotate(var(--dance-angle)); }
+ 25% { transform: rotate(calc(var(--dance-angle) * .65)); }
+ 73% { transform: rotate(calc(var(--dance-angle) * .24)); }
+}
+@keyframes island-dance-step {
+ 0%, 50%, 100% { transform: none; }
+ 16% { transform: translateY(-4px) rotate(var(--dance-angle)); }
+ 33% { transform: translateY(-2px) rotate(calc(var(--dance-angle) * .55)); }
+ 74% { transform: rotate(calc(var(--dance-angle) * -.2)); }
+}

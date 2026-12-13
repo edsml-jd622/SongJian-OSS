@@ -1,0 +1,88 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node audit.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check source archive against the commit
+        run: |
+          git archive --format=zip --prefix=SongJian/ -o "$RUNNER_TEMP/SongJian-alpha.zip" HEAD
+          python verify-release.py "$RUNNER_TEMP/SongJian-alpha.zip"
+      - run: node --test operations.test.mjs cloud.test.mjs cloud-lifecycle.test.mjs
+      - run: node site/scripts/check-schema.mjs
+      - run: npm test --prefix ai-bridge
+  site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix integrations/open-gym/upstream/frontend --ignore-scripts
+      - run: npm audit
+      - run: npm audit --prefix integrations/open-gym/upstream/frontend
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm audit --prefix integrations/open-gym/upstream/frontend --omit=dev --audit-level=high
+      - run: node --test integrations/open-gym/adapter.test.mjs
+      - name: Test vendored workout, coach, and settings components
+        working-directory: site/integrations/open-gym/upstream/frontend
+        run: >-
+          npm test -- --maxWorkers=2
+          src/components/Modals.test.jsx src/components/WorkoutScrollAnchor.test.jsx
+          src/views/CoachChat.test.jsx src/views/CoachChat.demo-failure.test.jsx
+          src/views/Workout.test.jsx src/views/Workout.stepper.test.jsx
+          src/views/Workout.superset-list-scroll.test.jsx src/views/Workout.superset-scroll.test.jsx
+          src/views/settings-pages.test.jsx src/components/Seasonal.lazy.test.jsx
+          src/color-mix-fallback.test.js src/sheets.workout-detail.test.jsx
+      - run: npm run typecheck
+      - run: node scripts/verify-basic-food.mjs
+      - run: node --experimental-strip-types scripts/verify-portions.mjs
+      - run: node scripts/verify-feature-parity.mjs
+      - run: node scripts/test-space-preferences.mjs
+      - run: node scripts/test-settings-rest.mjs
+      - run: node --experimental-strip-types --test lib/api-costs.test.mjs lib/invite-flow.test.mjs lib/space-context.test.mjs lib/standalone-access.test.mjs lib/open-gym/server.test.mjs lib/daily-share.test.mjs lib/language.test.mjs
+      - name: Prepare synthetic sync fixture
+        env:
+          SONGJIAN_BOOTSTRAP_PASSWORD: release-smoke-ci-only-password
+          WRANGLER_SEND_METRICS: 'false'
+          CLOUDFLARE_CF_FETCH_ENABLED: 'false'
+        run: |
+          printf '%s\n' SONGJIAN_OWNER_EMAIL=release-smoke@example.test SONGJIAN_SITE_URL=http://127.0.0.1:18787 SONGJIAN_LOCAL_HTTP=1 > .dev.vars
+          npm run db:migrate:local
+          npm run db:bootstrap-owner
+      - run: npm run build
+      - name: Test two-session openGym sync over the built site
+        env:
+          SONGJIAN_BOOTSTRAP_PASSWORD: release-smoke-ci-only-password
+          WRANGLER_SEND_METRICS: 'false'
+          CLOUDFLARE_CF_FETCH_ENABLED: 'false'
+        run: |
+          npx --no-install vite preview --config vite.standalone.config.ts --host 127.0.0.1 --port 18787 --strictPort > "${RUNNER_TEMP}/songjian-preview.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --max-time 3 -fsS http://127.0.0.1:18787/login >/dev/null; then break; fi
+            sleep 2
+          done
+          if ! node scripts/smoke-open-gym.mjs; then
+            cat "${RUNNER_TEMP}/songjian-preview.log"
+            exit 1
+          fi

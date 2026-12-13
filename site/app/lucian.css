@@ -1,0 +1,48 @@
+/* Lucian UX/UI Prompt #208, #228, #250, #258 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/ */
+:root{--ux-surface:var(--paper);--ux-surface-2:var(--bg);--ux-ink:var(--ink);--ux-ink-2:var(--muted);--ux-line:var(--line);--ux-accent:var(--green);--ux-accent-2:var(--gold)}
+.ux,.ux *{box-sizing:border-box}.ux{font-family:inherit}.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+/* #208: magnification and lift retain the original Gaussian falloff and spring. */
+.sidebar .u208-dock,.photography-home .u208-dock{display:flex;flex-direction:row;align-items:flex-end;justify-content:center;gap:3px;padding:6px 8px;margin:0;border-radius:18px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--glass-edge),0 10px 30px -12px #3c285973;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sidebar{backdrop-filter:none;-webkit-backdrop-filter:none}
+.sidebar .u208-dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;width:max-content;height:76px}
+.sidebar .u208-dock button,.photography-home .u208-dock a{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;width:calc(var(--s,28px) + 40px);min-height:56px;height:auto;padding:5px 2px 9px;margin:0;border:0;border-radius:12px;background:none;color:var(--muted);text-decoration:none}
+.u208-dock svg{flex:none;width:var(--s,28px)!important;height:var(--s,28px)!important;margin-bottom:var(--lift,0px);filter:drop-shadow(0 4px 5px #0002)}
+.sidebar .u208-dock button span,.photography-home .u208-dock a span{display:block;font-size:10px;white-space:nowrap}
+.sidebar .u208-dock button i{display:none}.u208-dock [aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--green)}
+.u208-dock .is-hop svg{animation:u208-hop .9s cubic-bezier(.3,.6,.4,1) 2}
+@keyframes u208-hop{30%{transform:translateY(-22px)}55%{transform:translateY(0)}72%{transform:translateY(-6px)}}
+.workspace-main{padding-bottom:110px}.photography-home .portfolio-nav .u208-dock{height:62px}.photography-home .portfolio-nav .u208-dock .private-link{width:92px}
+/* #228: one cursor lights the borders of nearby cards, including across gaps. */
+.u228-card{position:relative;isolation:isolate}
+/* Use mask longhands: mixing prefixed/unprefixed shorthands lets the CSS
+   optimizer reset the composite to add, revealing the entire spotlight. */
+.u228-card::after{content:"";position:absolute;inset:0;z-index:2;box-sizing:border-box;border-radius:inherit;padding:1.5px;background:radial-gradient(160px circle at var(--cx) var(--cy),rgba(132,94,247,1),rgba(77,171,247,.5) 40%,transparent 70%);mask-image:linear-gradient(#fff 0 0),linear-gradient(#fff 0 0);mask-origin:content-box,border-box;mask-clip:content-box,border-box;mask-composite:exclude;opacity:var(--o,0);pointer-events:none}
+.u228-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(220px circle at var(--cx) var(--cy),rgba(132,94,247,.14),transparent 60%);opacity:var(--o,0);pointer-events:none}
+@supports not (mask-composite:exclude){.u228-card::after{display:none}}
+/* #250: real dirty/saving/error states; no simulated successful saves. */
+.u250-savebar{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;gap:6px;min-height:60px;padding:8px 14px;padding-bottom:max(8px,env(safe-area-inset-bottom));margin:8px;border-radius:14px;background:var(--ux-ink);color:var(--bg);font-size:11.5px;font-weight:800;transition:transform .45s cubic-bezier(.3,1.3,.5,1),background .3s;animation:u250-enter .45s cubic-bezier(.3,1.3,.5,1)}
+.u250-savebar:not(.is-dirty):not(.is-ok){background:var(--glass);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.u250-savebar>span{flex:1;min-width:0}.u250-savebar .u250-discard{height:32px;padding:0 12px;border:0;border-radius:9px;font:inherit;background:color-mix(in srgb,var(--bg) 14%,transparent);color:inherit}.u250-savebar .submit{min-height:36px;padding:8px 12px;font-size:11.5px;background:var(--bg);color:var(--ink);border-radius:9px}
+.u250-savebar.is-ok{background:#059669;color:white}.u250-savebar.is-warn{animation:u250-sh .45s;background:#be123c;color:white}
+.u250-count{display:inline-block;font-variant-numeric:tabular-nums;animation:u250-roll .25s cubic-bezier(.2,.8,.2,1)}@keyframes u250-roll{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes u250-enter{from{opacity:0;transform:translateY(-40%)}to{opacity:1;transform:none}}@keyframes u250-sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* #258: decode-driven blur lift; loading shimmer is indeterminate. */
+img.u258-image{filter:none;transition:filter .8s ease,scale 1s cubic-bezier(.2,.8,.2,1);scale:1}
+img.u258-image[data-image-state="loading"]{filter:blur(12px) saturate(.75);scale:1.15;background:linear-gradient(105deg,var(--bg) 35%,var(--glass-edge) 50%,var(--bg) 65%);background-size:250% 100%;animation:u258-sh 1.4s linear infinite}
+img.u258-image[data-image-state="error"]{filter:none;scale:1;background:var(--bg);animation:none}
+@keyframes u258-sh{from{background-position:130% 0}to{background-position:-30% 0}}
+.food-cover,.diary-meal-cover,.analysis-photo-item,.record-icon,.food-cover-upload,.carousel-slide{overflow:hidden}
+@media(max-width:700px){
+ .sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;min-height:0;width:100%;padding:0;border:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:40;box-shadow:none}
+ .sidebar>.brand,.sidebar .sidebar-bottom{display:none}
+ .sidebar .u208-dock{position:relative;left:auto;bottom:auto;transform:none;width:calc(100% - 16px);height:auto;margin:0 8px 0;padding:6px 4px max(8px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;gap:0}
+ .sidebar .u208-dock button{width:calc(100% / 6);flex:1;min-width:0;min-height:52px;padding:5px 0 9px;gap:5px}
+ .sidebar .u208-dock button span{font-size:9px}.sidebar .u208-dock svg{width:24px!important;height:24px!important;margin-bottom:0}
+ .workspace-main{margin:0;width:100%;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.toast{bottom:calc(90px + env(safe-area-inset-bottom))}
+ .photography-home .portfolio-nav .u208-dock{position:fixed;bottom:0;left:12px;right:12px;height:auto;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:40;border-radius:18px 18px 0 0;gap:24px}
+ .photography-home .portfolio-nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .photography-home .portfolio-nav .u208-dock a{display:flex!important;min-width:64px;min-height:52px}.photography-home{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+ .u250-savebar{flex-wrap:wrap}.u250-savebar>span{font-size:11px}
+}
+@media(hover:none){.u228-card::before,.u228-card::after{display:none}.u208-dock .is-hop svg{animation:none}}
+@media(prefers-reduced-motion:reduce){.ux *,.u250-savebar,img.u258-image{transition:none!important;animation:none!important}img.u258-image[data-image-state="loading"]{filter:none;scale:1}.u208-dock .is-hop svg{animation:none}}

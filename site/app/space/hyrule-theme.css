@@ -1,0 +1,184 @@
+/* An original Songjian skin inspired by the Hyrule UI palette and panel treatment. */
+[data-space-theme="hyrule"] {
+ --hyrule-bg: #101518;
+ --hyrule-panel: #1b2023;
+ --hyrule-deep: #11191f;
+ --hyrule-raised: #232c31;
+ --hyrule-ink: #e9e1d1;
+ --hyrule-muted: #c8c1b2;
+ --hyrule-line: #645e51;
+ --hyrule-blue: #71d6ef;
+ --hyrule-gold: #efd18a;
+ --hyrule-red: #ffa99c;
+ --hyrule-inset: inset 0 0 0 3px var(--hyrule-panel), inset 0 0 0 4px #c1a78342;
+ --bg: var(--hyrule-bg);
+ --module-control-selected: var(--hyrule-raised);
+ --module-control-selected-ink: var(--hyrule-gold);
+ --module-control-selected-line: var(--hyrule-gold);
+ --paper: var(--hyrule-panel);
+ --ink: var(--hyrule-ink);
+ --muted: var(--hyrule-muted);
+ --line: var(--hyrule-line);
+ --green: var(--hyrule-blue);
+ --sage: var(--hyrule-raised);
+ --gold: var(--hyrule-gold);
+ --glass: var(--hyrule-panel);
+ --glass-edge: var(--hyrule-line);
+ --glass-shadow: var(--hyrule-inset);
+ min-height: 100dvh;
+ color: var(--ink);
+ color-scheme: dark;
+ background:
+  repeating-linear-gradient(0deg, #daf6ff05 0 1px, transparent 1px 5px),
+  linear-gradient(90deg, #81c9db0a 1px, transparent 1px) center / 56px 56px,
+  radial-gradient(ellipse at 50% 0, #233944 0, transparent 66%),
+  var(--hyrule-bg);
+}
+[data-space-theme="hyrule"] .space-shell {
+ --space-accent: var(--hyrule-blue);
+ --space-nav-surface: var(--hyrule-panel);
+}
+[data-space-theme="hyrule"] :is(.space-header,.space-account-panel) {
+ background: var(--hyrule-deep);
+ border-color: var(--hyrule-line);
+ backdrop-filter: none;
+ -webkit-backdrop-filter: none;
+}
+[data-space-theme="hyrule"] .space-header { border-bottom-color: #4e7a84; }
+[data-space-theme="hyrule"] :is(.space-brand,.space-brand small) { color: var(--hyrule-gold); }
+[data-space-theme="hyrule"] :is(.space-modules button,.space-account summary,.space-account-panel>a,.space-account-panel>button,.space-account-language) {
+ color: var(--hyrule-muted);
+}
+[data-space-theme="hyrule"] .space-modules button { border-radius: 5px; }
+[data-space-theme="hyrule"] :is(.space-modules button:is(:hover,[aria-current="page"]),.space-account[open] summary,.space-account-panel :is(button,a):hover) {
+ background: #1b333d;
+ color: var(--hyrule-blue);
+ border-color: #49798a;
+}
+[data-space-theme="hyrule"] :is(.dashboard-title h1,.finance-heading h2,.health-title h1) {
+ color: var(--hyrule-gold);
+ font-family: Georgia, 'Noto Serif CJK SC', 'Songti SC', 'SimSun', serif;
+ letter-spacing: .045em;
+}
+[data-space-theme="hyrule"] :is(.dashboard-title,.finance-heading) { border-bottom: 1px solid #a2895c66; padding-bottom: 8px; }
+
+[data-space-theme="hyrule"] :is(
+ .board-panel,.stat-grid article,.welcome-banner,.day-nutrition,.diary-meal-card,.diary-empty-meal,.meal-statistics-summary article,
+ .meal-nav-capsule,.finance-metric-group,.finance-row,.finance-due-summary,.finance-empty,.finance-hint,.possession-row,.possession-overview,
+ .possession-detail,.media-card,.journal-entries > button,.health-section,.health-stats > div,.food-library-card,.composition-entry,.nutrition-coach
+) {
+ background: var(--hyrule-panel);
+ color: var(--hyrule-ink);
+ border-color: var(--hyrule-line);
+ border-radius: 7px;
+ box-shadow: var(--hyrule-inset);
+}
+[data-space-theme="hyrule"] :is(.finance,.possessions,.media-library,.journal,.meal-diary,.health-page) { color: var(--hyrule-ink); }
+[data-space-theme="hyrule"] :is(.day-energy b,.day-macros b,.date-display,.diary-meal-heading b,.diary-empty-meal b,.possession-card-name,.media-card h3,.welcome-banner h2,.health-stats strong,.finance-metric-group dd) {
+ color: var(--hyrule-ink);
+}
+[data-space-theme="hyrule"] :is(.day-energy small,.day-macros small,.day-goal-footer small,.diary-meal-heading small,.diary-empty-meal small,.date-display small,.finance-row small,.finance-metric-group dt,.possession-card-meta small,.media-card-meta,.board-panel small,.journal-entries small,.health-muted) {
+ color: var(--hyrule-muted);
+}
+[data-space-theme="hyrule"] :is(.finance-row-icon,.diary-meal-cover,.possession-cover:not([data-photo="true"]),.assistant-intro-mark,.assistant-reply-mark) {
+ background: #1c3340;
+ color: var(--hyrule-blue);
+}
+[data-space-theme="hyrule"] :is(.finance-row-open:hover,.possession-row:hover,.journal-entries button:hover) { background: var(--hyrule-raised); }
+[data-space-theme="hyrule"] .day-energy-percent {
+ background: conic-gradient(var(--hyrule-blue) var(--progress), #39484e 0);
+}
+[data-space-theme="hyrule"] .day-energy-percent::before { background: var(--hyrule-deep); }
+[data-space-theme="hyrule"] :is(.day-macro-track,.food-quantity,.food-picker-inner,.meal-composer-footer,.nutrition-coach-sheet) {
+ background: var(--hyrule-deep);
+ color: var(--hyrule-ink);
+ border-color: var(--hyrule-line);
+}
+[data-space-theme="hyrule"] .finance-row-value[data-kind="income"] { color: #a0dfbc; }
+[data-space-theme="hyrule"] .finance-row-value[data-kind="expense"] { color: var(--hyrule-gold); }
+[data-space-theme="hyrule"] :is(.meal-nav-capsule button,.finance-month,.finance-row-open) { color: var(--hyrule-ink); }
+[data-space-theme="hyrule"] .meal-nav-capsule button[aria-current="page"] {
+ background: #203943;
+ color: var(--hyrule-blue);
+ box-shadow: inset 0 0 0 1px #6cd4f067;
+}
+
+[data-space-theme="hyrule"] :is(.primary,.secondary,.quiet,.icon-button,.finance-icon,.space-theme-picker select,.meal-nav-add-circle,.assistant-launch,.assistant-send) {
+ background: var(--hyrule-deep);
+ color: var(--hyrule-ink);
+ border: 1px solid var(--hyrule-line);
+ border-radius: 6px;
+ box-shadow: var(--hyrule-inset);
+}
+[data-space-theme="hyrule"] :is(.primary,.meal-nav-add-circle,.assistant-send:not(:disabled)) {
+ background: #30291d;
+ color: var(--hyrule-gold);
+ border-color: #a28a54;
+ box-shadow: inset 0 0 0 2px #201c16, inset 0 0 0 3px #d8b76b58;
+}
+[data-space-theme="hyrule"] .assistant-launch {
+ background: #1b3541;
+ color: var(--hyrule-blue);
+ border-radius: 50%;
+ border-color: #5f9cac;
+ box-shadow: inset 0 0 0 3px #111c26, inset 0 0 0 4px #71d6ef6b, 0 0 21px #41bad539;
+}
+[data-space-theme="hyrule"] :is(.primary,.assistant-launch,.finance-icon):is(:hover,:focus-visible) {
+ box-shadow: var(--hyrule-inset), 0 0 13px #71d6ef4c;
+}
+[data-space-theme="hyrule"] :is(.finance-error,.alert,.assistant-error,.possessions-error) {
+ background: #362222;
+ color: var(--hyrule-red);
+}
+
+[data-space-theme="hyrule"] :is(.assistant-dialog,.finance-dialog,.possessions-dialog,.journal-dialog,.entry-dialog,.food-sheet) {
+ background: var(--hyrule-panel);
+ color: var(--hyrule-ink);
+ border-color: var(--hyrule-line);
+ box-shadow: var(--hyrule-inset), 0 20px 60px #080d13a8;
+}
+[data-space-theme="hyrule"] :is(.finance-dialog,.possessions-dialog,.journal-dialog,.entry-dialog,.food-sheet) { border-radius: 8px; }
+[data-space-theme="hyrule"] :is(.finance-dialog,.possessions-dialog,.journal-dialog,.entry-dialog,.food-sheet) :is(header,footer) {
+ background: var(--hyrule-panel);
+ border-color: var(--hyrule-line);
+}
+[data-space-theme="hyrule"] :is(.finance-dialog,.finance-month,.possessions-dialog,.possessions-search,.media-query,.journal-search,.journal-date,.health-pair-form,.food-sheet,.nutrition-coach-sheet)
+ :is(input,select,textarea) {
+ background: var(--hyrule-deep);
+ color: var(--hyrule-ink);
+ border-color: var(--hyrule-line);
+ border-radius: 6px;
+}
+[data-space-theme="hyrule"] .assistant-dialog {
+ --chat-ink: var(--hyrule-ink);
+ --chat-dim: var(--hyrule-muted);
+ --chat-line: var(--hyrule-line);
+}
+[data-space-theme="hyrule"] .assistant-dialog :is(.assistant-question,.assistant-input-row,.assistant-prompts button,.assistant-composer,.assistant-voice-state,.assistant-latest) {
+ background: var(--hyrule-deep);
+ color: var(--hyrule-ink);
+ border-color: var(--hyrule-line);
+}
+[data-space-theme="hyrule"] .assistant-dialog :is(.assistant-identity > svg,.assistant-sources a,.assistant-retry,.assistant-mic,.assistant-close,.assistant-latest) { color: var(--hyrule-blue); }
+[data-space-theme="hyrule"] .assistant-dialog :is(.assistant-mic,.assistant-close):hover { background: var(--hyrule-raised); }
+[data-space-theme="hyrule"] .assistant-input-row textarea::placeholder { color: var(--hyrule-muted); }
+[data-space-theme="hyrule"] .assistant-wait-dots i,
+[data-space-theme="hyrule"] .assistant-stream-point { background: var(--hyrule-blue); }
+[data-space-theme="hyrule"] .assistant-reply-mark[data-moving="true"] { animation-name: hyrule-assistant-mark; }
+@keyframes hyrule-assistant-mark {
+ 0%,100% { background-color: #1c3340; }
+ 50% { background-color: #294a59; }
+}
+[data-space-theme="hyrule"] :is(button,summary,select,input,textarea):focus-visible {
+ outline: 2px solid var(--hyrule-blue);
+ outline-offset: 2px;
+}
+[data-space-theme="hyrule"] :is(.open-gym-studio:not([hidden]),.open-gym-viewport,.open-gym-toolbar) {
+ background: var(--hyrule-bg);
+ color: var(--hyrule-ink);
+ border-color: var(--hyrule-line);
+}
+@media (prefers-reduced-motion: reduce) {
+ [data-space-theme="hyrule"] .assistant-reply-mark[data-moving="true"] { animation: none; }
+}
+

@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "assisted-pull-up",
+    "name": "辅助引体向上",
+    "equipment": "Machine",
+    "muscle": "Lats"
+  },
+  {
+    "slug": "machine-row",
+    "name": "器械划船",
+    "equipment": "Machine",
+    "muscle": "Back"
+  },
+  {
+    "slug": "seated-row",
+    "name": "坐姿绳索划船",
+    "equipment": "Cable",
+    "muscle": "Back"
+  },
+  {
+    "slug": "reverse-pec-deck",
+    "name": "反向蝴蝶机",
+    "equipment": "Machine",
+    "muscle": "Rear Delts"
+  },
+  {
+    "slug": "preacher-curl",
+    "name": "器械牧师凳弯举",
+    "equipment": "Machine",
+    "muscle": "Biceps"
+  },
+  {
+    "slug": "close-grip-lat-pulldown",
+    "name": "窄距高位下拉",
+    "equipment": "Cable",
+    "muscle": "Lats"
+  },
+  {
+    "slug": "hack-squat",
+    "name": "哈克深蹲",
+    "equipment": "Machine",
+    "muscle": "Quads"
+  },
+  {
+    "slug": "leg-extension",
+    "name": "腿屈伸",
+    "equipment": "Machine",
+    "muscle": "Quads"
+  },
+  {
+    "slug": "lying-leg-curl",
+    "name": "俯卧腿弯举",
+    "equipment": "Machine",
+    "muscle": "Hamstrings"
+  },
+  {
+    "slug": "seated-leg-curl",
+    "name": "坐姿腿弯举",
+    "equipment": "Machine",
+    "muscle": "Hamstrings"
+  },
+  {
+    "slug": "hip-adduction-machine",
+    "name": "髋内收（夹腿）",
+    "equipment": "Machine",
+    "muscle": "Adductors"
+  },
+  {
+    "slug": "hanging-leg-raise",
+    "name": "悬垂举腿",
+    "equipment": "Bodyweight",
+    "muscle": "Core"
+  },
+  {
+    "slug": "dumbbell-bench-press",
+    "name": "哑铃卧推",
+    "equipment": "Dumbbell",
+    "muscle": "Chest"
+  },
+  {
+    "slug": "bench-press",
+    "name": "杠铃卧推",
+    "equipment": "Barbell",
+    "muscle": "Chest"
+  },
+  {
+    "slug": "push-up",
+    "name": "俯卧撑",
+    "equipment": "Bodyweight",
+    "muscle": "Chest"
+  },
+  {
+    "slug": "barbell-row",
+    "name": "杠铃划船",
+    "equipment": "Barbell",
+    "muscle": "Back"
+  },
+  {
+    "slug": "lat-pulldown",
+    "name": "高位下拉",
+    "equipment": "Cable",
+    "muscle": "Lats"
+  },
+  {
+    "slug": "bicep-curl",
+    "name": "哑铃弯举",
+    "equipment": "Dumbbell",
+    "muscle": "Biceps"
+  },
+  {
+    "slug": "seated-dumbbell-press",
+    "name": "坐姿哑铃肩推",
+    "equipment": "Dumbbell",
+    "muscle": "Shoulders"
+  },
+  {
+    "slug": "cable-fly",
+    "name": "绳索夹胸",
+    "equipment": "Cable",
+    "muscle": "Chest"
+  }
+]

@@ -1,0 +1,176 @@
+/* Scroll and nautical-map treatments inspired by T8 Penguin Canvas. */
+[data-space-theme="shinobi"] {
+ --adventure-bg: #e9d5ba;
+ --adventure-paper: #fff4e2;
+ --adventure-raised: #f8e5c8;
+ --adventure-ink: #33221e;
+ --adventure-muted: #644c40;
+ --adventure-line: #b18b72;
+ --adventure-accent: #8a321e;
+ --adventure-action: #973b25;
+ --adventure-header: #292421;
+ --adventure-header-ink: #fff1dd;
+ --adventure-highlight: #f9c087;
+ --adventure-icon: #f3d4ad;
+ --adventure-radius: 6px;
+ --adventure-frame: inset 3px 0 #a64f33, inset -3px 0 #a64f33, 0 2px #553b2d18;
+ --adventure-pattern:
+  repeating-radial-gradient(circle at 91% 8rem, transparent 0 22px, #a64f3328 23px 24px, transparent 25px 43px),
+  linear-gradient(142deg, #f5e2c5, transparent 65%);
+}
+[data-space-theme="grand-line"] {
+ --adventure-bg: #d3e4e7;
+ --adventure-paper: #fff5dd;
+ --adventure-raised: #f4e4bd;
+ --adventure-ink: #193847;
+ --adventure-muted: #4c5b5e;
+ --adventure-line: #a68b59;
+ --adventure-accent: #0c5669;
+ --adventure-action: #164b60;
+ --adventure-header: #142f42;
+ --adventure-header-ink: #f8eed3;
+ --adventure-highlight: #f6d486;
+ --adventure-icon: #f1dda8;
+ --adventure-radius: 12px;
+ --adventure-frame: inset 0 0 0 3px #fff7e5, inset 0 0 0 4px #b0996d88, 0 2px #153e5520;
+ --adventure-pattern:
+  repeating-linear-gradient(0deg, transparent 0 47px, #1c627028 48px 49px),
+  repeating-linear-gradient(90deg, transparent 0 47px, #1c627028 48px 49px),
+  radial-gradient(ellipse at 95% 10rem, #e9dabb 0, transparent 50%);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) {
+ --bg: var(--adventure-bg);
+ --module-control-selected: var(--adventure-highlight);
+ --module-control-selected-ink: var(--adventure-ink);
+ --module-control-selected-line: var(--adventure-accent);
+ --paper: var(--adventure-paper);
+ --ink: var(--adventure-ink);
+ --muted: var(--adventure-muted);
+ --line: var(--adventure-line);
+ --green: var(--adventure-accent);
+ --sage: var(--adventure-raised);
+ --gold: var(--adventure-highlight);
+ --glass: var(--paper);
+ --glass-edge: var(--line);
+ --glass-shadow: var(--adventure-frame);
+ min-block-size: 100dvh;
+ color: var(--ink);
+ background: var(--adventure-pattern), var(--bg);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) .space-shell {
+ --space-accent: var(--adventure-accent);
+ --space-nav-surface: var(--paper);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) .space-header {
+ background: var(--adventure-header);
+ border-bottom: 3px solid var(--adventure-highlight);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) .space-header :is(.space-brand,.space-brand small,.space-modules button,.space-account summary) {
+ color: var(--adventure-header-ink);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) .space-header :is(.space-modules button:is(:hover,[aria-current="page"]),.space-account[open] summary) {
+ background: var(--adventure-ink);
+ color: var(--adventure-highlight);
+ border-color: var(--adventure-highlight);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) :is(
+ .space-account-panel,.board-panel,.stat-grid article,.diary-day,.diary-meal-card,.diary-empty-meal,
+ .meal-statistics-summary article,.finance-metric-group,.finance-row,.finance-due-summary,
+ .possession-row,.possession-overview,.possession-detail,.media-card,.journal-entries > button,
+ .health-section,.health-stats > div,.food-card,.meal-nav-capsule,
+ .assistant-dialog,.finance-dialog,.possessions-dialog,.journal-dialog,.entry-dialog,.food-sheet
+) {
+ background: var(--paper);
+ color: var(--ink);
+ border-color: var(--line);
+ box-shadow: var(--adventure-frame);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) :is(
+ .finance-metric-group,.finance-due-summary,.meal-statistics-summary article,.finance-row-icon,
+ .assistant-intro-mark,.assistant-reply-mark,.meal-nav-capsule button[aria-current="page"]
+) {
+ background: var(--adventure-raised);
+ color: var(--adventure-accent);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) :is(.dashboard-title h1,.finance-heading h2,.health-title h1) {
+ color: var(--adventure-accent);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) :is(
+ .finance-dialog,.possessions-dialog,.journal-dialog,.entry-dialog,.food-sheet,.board-panel,.finance-metric-group
+) {
+ border-radius: var(--adventure-radius);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) :is(
+ .finance-dialog,.possessions-dialog,.journal-dialog,.entry-dialog,.food-sheet
+) :is(header,footer) {
+ background: var(--paper);
+ border-color: var(--line);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) :is(
+ .finance-dialog,.possessions-dialog,.journal-dialog,.entry-dialog,.food-sheet,
+ .nutrition-coach-sheet,.health-pair-form,.space-theme-picker,.finance-month,.media-query,.possessions-search
+) :is(input:not([type="checkbox"],[type="radio"],[type="file"]), select, textarea) {
+ background-color: var(--paper);
+ color: var(--ink);
+ border-color: var(--line);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) :is(.primary,.assistant-launch,.assistant-send:not(:disabled),.meal-nav-add-circle) {
+ background: var(--adventure-action);
+ color: #fffaf0;
+ border: 1px solid var(--adventure-action);
+ box-shadow: inset 0 0 0 1px #ffffff30;
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) :is(.primary,.assistant-launch,.assistant-send:not(:disabled),.meal-nav-add-circle):enabled:hover {
+ background: color-mix(in srgb, var(--adventure-action) 84%, black);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) :is(.finance-icon,.secondary,dialog footer .quiet,.module-filter-trigger,.private-module-tools-trigger) {
+ background: var(--paper);
+ color: var(--ink);
+ border: 1px solid var(--line);
+ border-radius: var(--adventure-radius);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) .assistant-dialog {
+ --chat-ink: var(--ink);
+ --chat-dim: var(--muted);
+ --chat-line: var(--line);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) .assistant-dialog :is(.assistant-question,.assistant-input-row,.assistant-prompts button,.assistant-composer,.assistant-voice-state,.assistant-latest) {
+ background: var(--adventure-raised);
+ color: var(--ink);
+ border-color: var(--line);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) :is(.assistant-sources a,.assistant-retry,.assistant-mic,.assistant-close) {
+ color: var(--adventure-accent);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) :is(button,summary,select,input,textarea):focus-visible {
+ outline: 2px solid var(--adventure-accent);
+ outline-offset: 2px;
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) .space-header :is(.space-modules button,summary):focus-visible {
+ outline-color: var(--adventure-highlight);
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) .space-theme-icon {
+ background: var(--adventure-icon);
+ color: var(--adventure-accent);
+ border: 1px solid currentColor;
+}
+[data-space-theme="shinobi"] .space-theme-icon {
+ border-radius: 4px 9px 4px 9px;
+ box-shadow: inset 0 -2px #7b331932;
+}
+[data-space-theme="shinobi"] :is(.space-brand,.assistant-launch) > .space-theme-icon {
+ border-radius: 50%;
+ background: #f8c687;
+}
+[data-space-theme="grand-line"] .space-theme-icon {
+ border-radius: 50%;
+ box-shadow: inset 0 0 0 2px #fff8e2;
+}
+[data-space-theme="grand-line"] :is(.space-brand,.assistant-launch) > .space-theme-icon {
+ border: 3px double currentColor;
+}
+:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) :is(.open-gym-studio:not([hidden]),.open-gym-viewport,.open-gym-toolbar) {
+ background: var(--paper);
+ color: var(--ink);
+ border-color: var(--line);
+}

@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS possessions (
+ id TEXT PRIMARY KEY NOT NULL,
+ data TEXT NOT NULL,
+ summary TEXT NOT NULL,
+ revision INTEGER NOT NULL DEFAULT 1,
+ write_id TEXT NOT NULL
+);
