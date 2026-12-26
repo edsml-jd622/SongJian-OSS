@@ -4,7 +4,7 @@
 
 Look back at meals, workouts and journal entries on one calendar. Use it on your own or invite family members into separate private spaces.
 
-[中文](README.md) · [Local setup](#try-it-locally) · [Cloud deployment](docs/DEPLOY.en.md) · [Privacy](docs/PRIVACY.md#english) · [v0.1.0-alpha](docs/releases/v0.1.0-alpha.md)
+[中文](README.md) · [Local setup](#try-it-locally) · [Cloud deployment](docs/DEPLOY.en.md) · [Privacy](docs/PRIVACY.md#english) · [Credits](#open-source-credits) · [v0.1.0-alpha](docs/releases/v0.1.0-alpha.md)
 
 <p align="center">
   <img src="docs/demo/overview1280.png" width="74%" alt="Desktop overview with a calendar and a sample breakfast">
@@ -66,6 +66,34 @@ Includes 5,854 food items. Images are decoded on-device. Barcode lookups send th
 Search settings in My space. Language, reduced motion, navigation and theme sync per account. The public package includes the classic theme. Voice services and push notifications require separate setup. Basic settings work without AI. Changes made while offline stay in browser storage until you reconnect, focus the page or the next foreground check runs. If two devices edit the same setting, choose the cloud or local value. Clearing browser storage discards unsent changes.
 
 Before upgrading, back up your installation and apply the application database migrations through 0039 to every member database, using the instructions for your deployment. This migration does not apply to the authentication or shared food databases.
+
+## Open-source credits
+
+Special thanks to Duarte Santos and the contributors to [**openGym**](https://github.com/DuarteSantos8/openGym). SongJian integrates the web client from [openGym 1.4.4](https://github.com/DuarteSantos8/openGym/tree/4171d3cefa946cfa032b0b28f74cea85a2e28a7b) and adapts sign-in and workout sync to private spaces. See the [integration notes](site/integrations/open-gym/upstream.json) and [upstream credits](site/integrations/open-gym/upstream/NOTICE.md).
+
+The navigation dock, mobile create menu, save bar and image transitions adapt examples from [Lucian UX/UI Prompt](https://github.com/Seokwoooo/lucian-uxui-prompt) by Seokwoooo.
+
+| Used for | Projects |
+| --- | --- |
+| User interface | [React](https://github.com/react/react) · [TypeScript](https://github.com/microsoft/TypeScript) · [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) |
+| Build and deployment | [Vinext](https://github.com/cloudflare/vinext) · [Vite](https://github.com/vitejs/vite) · [Wrangler](https://github.com/cloudflare/workers-sdk) |
+| Database and validation | [Drizzle ORM](https://github.com/drizzle-team/drizzle-orm) · [Zod](https://github.com/colinhacks/zod) |
+| Controls and icons | [Base UI](https://github.com/mui/base-ui) · [Radix Primitives](https://github.com/radix-ui/primitives) · [Lucide](https://github.com/lucide-icons/lucide) |
+| Forms and notifications | [React Hook Form](https://github.com/react-hook-form/react-hook-form) · [Sonner](https://github.com/emilkowalski/sonner) |
+| Journal editor and charts | [Tiptap](https://github.com/ueberdosis/tiptap) · [Recharts](https://github.com/recharts/recharts) |
+| Travel maps | [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) |
+| Barcode scanning and OCR | [ZXing for JS](https://github.com/zxing-js/library) · [Tesseract.js](https://github.com/naptha/tesseract.js) · [Tesseract.js language data](https://github.com/naptha/tessdata) |
+| Images, PDFs and archives | [Photon (cf-wasm)](https://github.com/cf-wasm/cf-wasm) · [PDF.js](https://github.com/mozilla/pdf.js) · [zip.js](https://github.com/gildas-lormeau/zip.js) |
+| Exercise illustrations | [Workout Guide](https://github.com/bryllim/workout-guide) · [Everkinetic](https://github.com/everkinetic/data) |
+| Muscle outlines and exercise text via openGym | [MuscleMap](https://github.com/melihcolpan/MuscleMap) · [ExerciseDB v1](https://exercisedb.dev/) · [exercises-dataset](https://github.com/hasaneyldrm/exercises-dataset) |
+| Workout UI tests | [Vitest](https://github.com/vitest-dev/vitest) · [Happy DOM](https://github.com/capricorn86/happy-dom) |
+| Cloud file backup and recovery | [rclone](https://github.com/rclone/rclone) |
+
+### Open data and online services
+
+The food library uses [Taiwan FDA nutrition data](https://data.gov.tw/dataset/8543) and [USDA FoodData Central](https://fdc.nal.usda.gov/download-datasets/). Barcode searches query [Open Food Facts](https://github.com/openfoodfacts/openfoodfacts-server) online. Travel features use [Natural Earth](https://www.naturalearthdata.com/) boundaries, [GeoNames](https://www.geonames.org/export/) cities and [OpenFreeMap](https://github.com/hyperknot/openfreemap) map resources.
+
+See [third-party notices](THIRD_PARTY_NOTICES.md), [exercise artwork credits](site/public/training/workout-guide/ATTRIBUTION.md) and [food data licenses](site/public/food-sources.txt). Exact npm versions are in the [site](site/package-lock.json) and [openGym](site/integrations/open-gym/upstream/frontend/package-lock.json) lockfiles.
 
 ## openGym development tests
 

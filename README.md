@@ -4,7 +4,7 @@
 
 在同一张日历里回看吃过的饭、完成的训练和写下的日记。可以一个人用，也可以邀请家人，各自保留私人空间。
 
-[English](README.en.md) · [本地演示](#本地演示) · [云端部署](docs/DEPLOY.md) · [数据去向](docs/PRIVACY.md) · [v0.1.0-alpha](docs/releases/v0.1.0-alpha.md)
+[English](README.en.md) · [本地演示](#本地演示) · [云端部署](docs/DEPLOY.md) · [数据去向](docs/PRIVACY.md) · [开源致谢](#开源项目与致谢) · [v0.1.0-alpha](docs/releases/v0.1.0-alpha.md)
 
 <p align="center">
   <img src="docs/demo/overview1280.png" width="74%" alt="桌面总览，查看一天的饮食、训练和日历">
@@ -91,6 +91,34 @@ npm run dev
 在「我的空间」搜索设置。界面语言、减少动效、导航布局和主题按账号同步。开源版内置松间经典主题。语音服务和推送需单独配置，基础设置无需 AI。离线修改在浏览器保留，重新联网、回到页面或前台定期检查时同步。冲突时选择使用云端或保留本机。清除浏览器数据会移除未上传的修改。
 
 从旧版升级前请备份，并按部署方式将业务数据库迁移到 0039（包括每个独立成员的业务库）。认证库和共享食物库无需应用这条迁移。
+
+## 开源项目与致谢
+
+特别感谢 Duarte Santos 和 [**openGym**](https://github.com/DuarteSantos8/openGym) 的贡献者。松间的健身模块集成了 [openGym 1.4.4 的网页客户端](https://github.com/DuarteSantos8/openGym/tree/4171d3cefa946cfa032b0b28f74cea85a2e28a7b)，并适配了私人空间的登录和训练同步。详见[集成与改动记录](site/integrations/open-gym/upstream.json)和[上游署名](site/integrations/open-gym/upstream/NOTICE.md)。
+
+底部导航、手机新增菜单、保存栏和图片过渡效果改编自 Seokwoooo 的 [Lucian UX/UI Prompt](https://github.com/Seokwoooo/lucian-uxui-prompt) 示例。
+
+| 用途 | 项目 |
+| --- | --- |
+| 界面开发 | [React](https://github.com/react/react) · [TypeScript](https://github.com/microsoft/TypeScript) · [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) |
+| 构建与部署 | [Vinext](https://github.com/cloudflare/vinext) · [Vite](https://github.com/vitejs/vite) · [Wrangler](https://github.com/cloudflare/workers-sdk) |
+| 数据库与数据校验 | [Drizzle ORM](https://github.com/drizzle-team/drizzle-orm) · [Zod](https://github.com/colinhacks/zod) |
+| 控件与图标 | [Base UI](https://github.com/mui/base-ui) · [Radix Primitives](https://github.com/radix-ui/primitives) · [Lucide](https://github.com/lucide-icons/lucide) |
+| 表单与操作提示 | [React Hook Form](https://github.com/react-hook-form/react-hook-form) · [Sonner](https://github.com/emilkowalski/sonner) |
+| 日记编辑与统计图表 | [Tiptap](https://github.com/ueberdosis/tiptap) · [Recharts](https://github.com/recharts/recharts) |
+| 旅行地图 | [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) |
+| 条码与文字识别 | [ZXing for JS](https://github.com/zxing-js/library) · [Tesseract.js](https://github.com/naptha/tesseract.js) · [Tesseract.js 语言数据](https://github.com/naptha/tessdata) |
+| 图片、PDF 与压缩包处理 | [Photon (cf-wasm)](https://github.com/cf-wasm/cf-wasm) · [PDF.js](https://github.com/mozilla/pdf.js) · [zip.js](https://github.com/gildas-lormeau/zip.js) |
+| 训练动作示意图 | [Workout Guide](https://github.com/bryllim/workout-guide) · [Everkinetic](https://github.com/everkinetic/data) |
+| openGym 引用的肌肉图与动作文字 | [MuscleMap](https://github.com/melihcolpan/MuscleMap) · [ExerciseDB v1](https://exercisedb.dev/) · [exercises-dataset](https://github.com/hasaneyldrm/exercises-dataset) |
+| 训练前端测试 | [Vitest](https://github.com/vitest-dev/vitest) · [Happy DOM](https://github.com/capricorn86/happy-dom) |
+| 云端文件备份与恢复 | [rclone](https://github.com/rclone/rclone) |
+
+### 开放数据与在线服务
+
+基础食物库使用[台湾食药署食品营养成分资料集](https://data.gov.tw/dataset/8543)和 [USDA FoodData Central](https://fdc.nal.usda.gov/download-datasets/)。扫描条码后，网站会向 [Open Food Facts](https://github.com/openfoodfacts/openfoodfacts-server) 在线查询。旅行模块使用 [Natural Earth](https://www.naturalearthdata.com/) 的地理边界、[GeoNames](https://www.geonames.org/export/) 的城市数据和 [OpenFreeMap](https://github.com/hyperknot/openfreemap) 的地图资源。
+
+许可和改动详见[第三方声明](THIRD_PARTY_NOTICES.md)、[动作示意图署名](site/public/training/workout-guide/ATTRIBUTION.md)和[食物数据来源](site/public/food-sources.txt)。npm 依赖版本见[主站锁文件](site/package-lock.json)与 [openGym 锁文件](site/integrations/open-gym/upstream/frontend/package-lock.json)。
 
 ## openGym 开发测试
 
