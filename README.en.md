@@ -1,24 +1,38 @@
-# SongJian
+![SongJian · 松间](docs/demo/songjian.svg)
 
-Track meals, workouts, journals, spending and trips on a site you host. Invite family members to separate private spaces.
+# SongJian · A self-hosted life journal
 
-[Alpha release notes](docs/releases/v0.1.0-alpha.md) · [中文](README.md) · [Security](SECURITY.md)
+Look back at meals, workouts and journal entries on one calendar. Use it on your own or invite family members into separate private spaces.
 
-[Interactive demo (download and open locally)](demo/public/index.html) · [Cloud deployment and recovery](docs/DEPLOY.en.md) · [Direct API and budgets (Chinese)](docs/API-COSTS.md)
+[中文](README.md) · [Local setup](#try-it-locally) · [Cloud deployment](docs/DEPLOY.en.md) · [Privacy](docs/PRIVACY.md#english) · [v0.1.0-alpha](docs/releases/v0.1.0-alpha.md)
 
-![Desktop overview with the daily calendar and personal records in Chinese](docs/demo/overview1280.png)
+<p align="center">
+  <img src="docs/demo/overview1280.png" width="74%" alt="Desktop overview with a calendar and a sample breakfast">
+  <img src="docs/demo/meal390.png" width="22%" alt="Mobile meal log showing nutrition targets">
+</p>
 
-| Log a meal | Track a workout | Invite family |
-| --- | --- | --- |
-| Scale a saved recipe by weight or mark an untracked day when portions are hard to estimate. | Record sets in openGym and sync workouts across browsers. | Share a food library while keeping personal records in separate spaces. |
+[Desktop overview](docs/demo/overview1280.png) · [Mobile overview](docs/demo/overview390.png) · [Desktop meals](docs/demo/meal1280.png) · [Mobile meals](docs/demo/meal390.png) · [Video](docs/demo/SongJian.webm)
 
-[Mobile overview](docs/demo/overview390.png) · [Mobile meals](docs/demo/meal390.png) · [Desktop meals](docs/demo/meal1280.png)
+## Try a sample breakfast
 
-[Offline preview (open after downloading)](docs/demo/index.html#en) · [Preview video](docs/demo/SongJian.webm)
+Download and extract the source archive, then open [demo/public/index.html](demo/public/index.html) and select English. Add oats to the meal log, change the portion, then switch to workouts or the journal. Refresh to reset the sample data. This small offline demo needs no installation, account or AI key.
 
-[Operations](docs/OPERATIONS.md)
+For a tour of the full app, open the [offline gallery](docs/demo/index.html#en) after extraction. Switch between desktop and mobile views. Screenshots use fictional records and Chinese labels.
 
-A self-hosted personal dashboard for meals, exercise, journals, expenses, subscriptions and travel. The web app runs on Cloudflare Workers. Each private space uses its own D1 database and R2 bucket. Authentication and the shared food catalog use separate databases. For AI features, choose direct API access with a spending budget or run the optional [subscription bridge](ai-bridge/) on an always-on computer. The app works without either.
+## Everyday use
+
+- **Meal prep** · Save a marinade, enter a new batch weight and check off ingredients as you add them. Mark a day as untracked when portions are hard to estimate.
+- **Training** · Log exercises, weights and sets with openGym in your browser. Check the synced session on a second device.
+- **Review** · Find a journal entry or workout by date. Past days keep the nutrition targets that applied at the time.
+- **Family spaces** · Share foods while keeping individual records in separate databases and buckets. Registration needs a spare slot, an invitation and email verification.
+
+Other modules cover expenses, subscriptions, travel, media, belongings, pets and events. Try this alpha with synthetic records and test recovery before importing personal data.
+
+## Where records live
+
+The local demo stores records on your computer. For a longer-term installation, use your own [Cloudflare Workers, D1 and R2](docs/DEPLOY.en.md). The operator manages access and backups. Core logging works without AI. Barcode lookup, maps and optional AI can send data to external services. Read the [privacy guide](docs/PRIVACY.md#english) before inviting others.
+
+[Operations](docs/OPERATIONS.md) · [Optional AI bridge](ai-bridge/) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 ## Try it locally
 

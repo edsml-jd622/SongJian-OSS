@@ -19,3 +19,10 @@ coverage/
 *.pem
 *.pfx
 *.key
+# Private exports and local credentials
+*.har
+*.cookies
+*.p12
+*.rclone.conf
+rclone.conf
+.wrangler.env

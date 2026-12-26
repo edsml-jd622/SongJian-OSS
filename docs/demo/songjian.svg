@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="title">
+  <title id="title">松间 SongJian</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".4"><stop stop-color="#f3f3e6"/><stop offset=".65" stop-color="#f9f0d9"/><stop offset="1" stop-color="#fbd8ab"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#ffefd0"/><stop offset="1" stop-color="#9ebfb0"/></linearGradient>
+    <clipPath id="frame"><rect width="1200" height="320" rx="24"/></clipPath>
+    <path id="fir" d="M0 0l-5 21 3-1-9 18 5-2-10 18 7-3-13 21 9-4-14 22 13-4-18 23 14-5-18 23 18-4-23 24 34-6 5 1v14h5v-14l7-1 29 6-21-23 15 3-17-23 13 5-17-23 14 5-16-24 10 5L8 50l9 5L5 35l6 3-9-19 4 3Z"/>
+    <g id="grove">
+      <use xlink:href="#fir" transform="translate(0 48) scale(.55)"/>
+      <use xlink:href="#fir" transform="translate(19 28) scale(.68)"/>
+      <use xlink:href="#fir" transform="translate(35 62) scale(.5)"/>
+      <use xlink:href="#fir" transform="translate(55 0) scale(.95)"/>
+      <use xlink:href="#fir" transform="translate(76 55) scale(.6)"/>
+      <use xlink:href="#fir" transform="translate(96 31) scale(.72)"/>
+    </g>
+    <g id="flock" fill="none" stroke="#49665c" stroke-linecap="round" stroke-width="2.4">
+      <path d="M0 0q9 1 13 8 4-8 14-10M38 20q7 0 10 6 4-7 11-8M63-10q5 0 8 4 3-5 8-6"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#sky)" d="M0 0h1200v320H0z"/>
+    <circle fill="#f8a36d" cx="902" cy="121" r="74"/>
+    <path fill="#fce1b9" d="M805 105h87l-55 2h-32zm65 19h156l-109 3zm-87 20h177l-75 3h-80z"/>
+    <use xlink:href="#flock" transform="translate(668 78)"/>
+    <path fill="#d6dbc3" d="M388 269Q491 232 578 192L708 143Q744 128 789 146L944 189 1200 82V320H388Z"/>
+    <path fill="#adc6b4" d="M457 286L718 193Q744 178 800 172L935 140Q959 135 978 142L1200 183V320H457Z"/>
+    <path fill="#86aba0" d="M543 269L682 209L731 204L823 190Q855 178 905 196L1014 217V320H543Z"/>
+    <path fill="#628f84" d="M726 238Q773 219 861 209L976 170Q997 162 1036 163L1200 118V320H726Z"/>
+    <path fill="url(#water)" d="M477 229H1200V320H477Z"/>
+    <path fill="#ffefd2" d="M863 235h73l-22 4h-44zm-46 13h152l-83 3zm26 12h99l-20 4h-62zm-69 17h201l-97 3z"/>
+    <path fill="#46766c" d="M547 202Q608 183 684 213L839 232 723 238 501 250Z"/>
+    <g fill="#46766c">
+      <use xlink:href="#grove" transform="translate(583 145) scale(.44)"/><use xlink:href="#grove" transform="translate(628 160) scale(.39)"/>
+      <use xlink:href="#grove" transform="translate(666 182) scale(.27)"/><use xlink:href="#grove" transform="translate(697 193) scale(.23)"/>
+    </g>
+    <path fill="#2e6158" d="M0 247Q186 274 326 256L555 191 704 238 788 254 675 262 949 320H0Z"/>
+    <g fill="#2e6158">
+      <use xlink:href="#grove" transform="translate(453 167) scale(.58)"/><use xlink:href="#grove" transform="translate(498 101) scale(.9)"/>
+      <use xlink:href="#grove" transform="translate(577 155) scale(.65)"/><use xlink:href="#grove" transform="translate(646 197) scale(.4)"/>
+    </g>
+    <path fill="#193f3b" d="M0 276Q125 287 248 268T458 251Q563 260 684 288T915 290L1010 249 1092 210 1200 167V320H0Z"/>
+    <g fill="#193f3b">
+      <use xlink:href="#grove" transform="translate(981 178) scale(.65)"/><use xlink:href="#grove" transform="translate(1040 97) scale(1.1)"/>
+      <use xlink:href="#grove" transform="translate(1134 15) scale(1.65)"/>
+    </g>
+    <g fill="#173f38">
+      <text x="65" y="156" font-size="89" font-weight="700" font-family="Songti SC, SimSun, Noto Serif CJK SC, serif" letter-spacing="12">松间</text>
+      <text x="70" y="205" font-size="29" font-family="Georgia, serif" letter-spacing="7">SONGJIAN</text>
+      <path stroke="#b7744c" stroke-width="3" d="M307 127h75"/>
+    </g>
+  </g>
+</svg>

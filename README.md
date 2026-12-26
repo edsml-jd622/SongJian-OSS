@@ -1,31 +1,38 @@
-# 松间 SongJian
+![松间 SongJian](docs/demo/songjian.svg)
 
-把饮食、训练、日记、账本和旅行计划放在自己的站点上。你可以一个人使用，也可以邀请家人各自开通私人空间。
+# 松间 · 自托管的生活记录网站
 
-[English](README.en.md) · [v0.1.0-alpha 发行说明](docs/releases/v0.1.0-alpha.md) · [安装与运维](docs/OPERATIONS.md) · [安全反馈](SECURITY.md)
+在同一张日历里回看吃过的饭、完成的训练和写下的日记。可以一个人用，也可以邀请家人，各自保留私人空间。
 
-[交互演示](demo/public/index.html) · [自动部署、扩容与恢复](docs/DEPLOY.md) · [AI 直连与费用](docs/API-COSTS.md)
+[English](README.en.md) · [本地演示](#本地演示) · [云端部署](docs/DEPLOY.md) · [数据去向](docs/PRIVACY.md) · [v0.1.0-alpha](docs/releases/v0.1.0-alpha.md)
 
-![松间桌面总览，展示当天的生活日历与记录](docs/demo/overview1280.png)
+<p align="center">
+  <img src="docs/demo/overview1280.png" width="74%" alt="桌面总览，查看一天的饮食、训练和日历">
+  <img src="docs/demo/meal390.png" width="22%" alt="手机饮食记录，查看营养目标与早餐明细">
+</p>
 
-| 记录一餐 | 安排训练 | 和家人一起用 |
-| --- | --- | --- |
-| 保存常用配方，按食材重量换算用量。聚餐难以估算时可标记自由饮食。 | 浏览器里用 openGym 记录动作和组数，换设备后接着练。 | 通过邀请开通独立空间，共用食物库，各自保存私人记录。 |
+[桌面总览](docs/demo/overview1280.png) · [手机总览](docs/demo/overview390.png) · [桌面饮食](docs/demo/meal1280.png) · [手机饮食](docs/demo/meal390.png) · [演示短片](docs/demo/SongJian.webm)
 
-[手机总览](docs/demo/overview390.png) · [手机饮食](docs/demo/meal390.png) · [桌面饮食](docs/demo/meal1280.png)
+## 先试一顿早餐
 
-[离线截图演示（下载后打开）](docs/demo/index.html) · [演示短片](docs/demo/SongJian.webm)
+下载并解压源码，双击 [demo/public/index.html](demo/public/index.html)。在饮食页添加一份燕麦，改一次份量，再切换到训练或日记。数据只在当前页面里，刷新就能重新开始。这个离线演示只展示部分功能，无需安装、账号或 AI 密钥。
 
-## 选择使用方式
+想看完整网站的界面，可以在解压后打开 [截图预览](docs/demo/index.html)，切换手机和桌面视图。截图使用虚构数据。
 
-| 你想做什么 | 从哪里开始 |
-| --- | --- |
-| 先看看界面 | 下载并解压发行包，打开 `demo/public/index.html`。可以尝试添加、修改、删除虚构记录，刷新后重置 |
-| 在电脑上试用完整网站 | 按下方步骤启动本机演示。无需 Cloudflare 账号或 AI 密钥 |
-| 长期使用 | 按[部署指南](docs/DEPLOY.md)设置 Cloudflare Workers、D1 和 R2。每个空间有独立的业务数据库和文件桶，账号与共享食物库分别管理 |
-| 启用 AI | [API 直连](docs/API-COSTS.md)需要配置密钥和预算。使用[订阅中转](ai-bridge/README.md)时，需要一台保持在线的设备 |
+## 日常怎么用
 
-网站还支持书影音、物品、订阅、宠物和日程。邀请注册需要验证邮箱并分配预留空间。开启外部 AI 前，请向成员说明哪些内容会发给提供方。
+- **备餐**　保存一份腌料配方。下次输入新的主料重量，配料按比例换算，放一样勾一样。聚餐难估份量时，可以把当天标记为自由饮食。
+- **训练**　在浏览器里用 openGym 记录动作、重量和组数，在另一台设备上查看同步结果。
+- **回顾**　沿着生活日历找回当天的日记和训练。调整营养目标后，过去的日期仍按当时的目标回顾。
+- **家庭使用**　通过邀请开通独立空间，按需共享食物。每位成员使用单独的业务数据库和文件桶，注册需要预留名额并验证邮箱。
+
+还有记账、订阅、旅行、文娱、物品、宠物和日程。先用虚构数据体验 Alpha 版，验证备份能恢复后再导入个人资料。
+
+## 数据放在哪里
+
+本机演示的数据保存在这台电脑上。长期使用可按[部署指南](docs/DEPLOY.md)配置自己的 Cloudflare Workers、D1 和 R2。自托管者负责服务器权限和备份。基础记录无需 AI，条码查询、地图和可选 AI 等功能会联系外部服务。启用前请阅读[数据去向与共享边界](docs/PRIVACY.md)。
+
+[安装与运维](docs/OPERATIONS.md) · [AI 直连与费用](docs/API-COSTS.md) · [安全反馈](SECURITY.md) · [贡献指南](CONTRIBUTING.md)
 
 ## 本地演示
 

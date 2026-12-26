@@ -2,7 +2,7 @@
 
 [中文](DEPLOY.md) · [Local installation](../README.en.md)
 
-Start with synthetic records on a separate Cloudflare account. The trial verified recovery using separate deployment scripts. The custom-domain commands below and direct rclone transfers to R2 still need an end-to-end cloud trial.
+Start with synthetic records on a separate Cloudflare account. The trial verified recovery using separate deployment scripts. A separate two-bucket test verified direct rclone backup, restore and download checks on R2. The full custom-domain sequence below still needs a cloud trial.
 
 ## Prepare an instance
 
@@ -22,7 +22,7 @@ Keep .local/cloud.json and its matching ZIP private. If interrupted, check the r
 
 Set SONGJIAN_MAX_SLOTS and SONGJIAN_SPARE (default 1) before scheduling node cloud.mjs scale --remote from the same directory. Claimed slots are retained. The code limit of 62 slots does not guarantee account capacity.
 
-Configure an rclone remote for the target R2 account. Set SONGJIAN_RCLONE to its name without a colon. Choose a new protected path outside the repository for SONGJIAN_SNAPSHOT before each operation. Stop writes and background jobs yourself, then set SONGJIAN_WRITES_PAUSED=1. The script only checks the flag.
+Configure an [rclone remote](https://developers.cloudflare.com/r2/examples/rclone/) for the target R2 account. For object-only credentials, set `no_check_bucket = true` and ensure the token covers the destination bucket as well. Set SONGJIAN_RCLONE to its name without a colon. Choose a new protected path outside the repository for SONGJIAN_SNAPSHOT before each operation. Stop writes and background jobs yourself, then set SONGJIAN_WRITES_PAUSED=1. The script only checks the flag.
 
 Run one command at a time. For an upgrade point SONGJIAN_SOURCE_ARCHIVE to the new release. For rollback first verify schema compatibility and set SONGJIAN_SCHEMA_COMPATIBLE=1.
 
