@@ -1,6 +1,7 @@
 'use client';
 
 import { UiText as LabelI18n, LocalizedControl as ControlI18n } from "@/components/language";
+import {UiText} from './language';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ImagePlus, PawPrint, Pencil, Plus } from 'lucide-react';
 import { confirmInterface } from '@/lib/language';
@@ -23,6 +24,7 @@ function profileData({name,species,breed,sex,birthday,adopted,note,events}:PetPr
 }
 
 export default function PetProfiles(){
+ const [expanded,setExpanded]=useState<string[]>([]);
  const [rows,setRows]=useState<PetProfile[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
  const [draft,setDraft]=useState<Draft|null>(null),[busy,setBusy]=useState(false),[photoBusy,setPhotoBusy]=useState(false);
  const [eventDraft,setEventDraft]=useState<EventDraft|null>(null);
@@ -118,27 +120,31 @@ export default function PetProfiles(){
   <div className="pet-grid">
    {rows.map(row=><article key={row.id} className="organizer-card pet-card">
     <div className="pet-portrait">{row.hasPhoto?<img src={photoUrl(row.id,row.revision)} alt={row.name+'的照片'} loading="lazy"/>:<PawPrint aria-hidden="true" size={38}/>}</div>
-    <div className="pet-card-title"><h3>{row.name}</h3><button type="button" className="secondary" aria-label={'编辑 '+row.name} onClick={()=>open(row)}><Pencil size={15}/> <LabelI18n text={"编辑"}/></button></div>
+    <div className="pet-card-title"><h3>{row.name}</h3><button type="button" className="secondary" aria-label={'编辑 '+row.name} onClick={()=>open(row)}><Pencil size={17} aria-hidden="true"/></button></div>
     <p>{[petSpecies[row.species],row.breed,row.sex==='unknown'?'':petSex[row.sex]].filter(Boolean).join(' · ')}</p>
+
+    <section className="pet-events" aria-labelledby={'pet-events-'+row.id}>
+     <div className="pet-card-title"><h4 id={'pet-events-'+row.id}><LabelI18n text={"护理与事件"}/></h4>
+      <button type="button" className="secondary" onClick={()=>openEvent(row)} disabled={row.events.length>=petEventLimit}><Plus size={15} aria-hidden="true"/> <LabelI18n text={"新增事件"}/></button>
+     </div>
+     {row.events.length>=petEventLimit&&<p><LabelI18n text={"此档案最多保存"}/> {petEventLimit} <LabelI18n text={"条事件。"}/></p>}
+     {row.events.length>0&&<ul className="pet-event-list care-list">{[...row.events].sort((a,b)=>
+      a.status!==b.status?(a.status==='planned'?-1:1):a.status==='planned'?a.date.localeCompare(b.date):b.date.localeCompare(a.date)
+     ).slice(0,expanded.includes(row.id)?undefined:3).map(item=><li key={item.id}>
+      <div><strong>{eventName(item)}</strong><small><time dateTime={item.date}>{item.date}</time> · {petEventStatuses[item.status]}</small>
+       {item.note&&<p className="organizer-note">{item.note}</p>}</div>
+      <button type="button" className="secondary" aria-label={'编辑事件 '+eventName(item)+' '+item.date} onClick={()=>openEvent(row,item)}><Pencil size={16} aria-hidden="true"/></button>
+     </li>)}</ul>}
+     {row.events.length>3&&<button type="button" className="quiet" aria-expanded={expanded.includes(row.id)} onClick={()=>setExpanded(ids=>ids.includes(row.id)?ids.filter(id=>id!==row.id):[...ids,row.id])}>{expanded.includes(row.id)?<UiText text='收起'/>:<><UiText text='全部事件'/> · {row.events.length}</>}</button>}
+    </section>
+    {(row.birthday||row.adopted||row.note)&&<details className="pet-profile-more"><summary><LabelI18n text={"档案详情"}/></summary>
     {(row.birthday||row.adopted)&&<dl>
      {row.birthday&&<div><dt><LabelI18n text={"生日"}/></dt><dd>{row.birthday}</dd></div>}
      {row.adopted&&<div><dt><LabelI18n text={"到家日"}/></dt><dd>{row.adopted}</dd></div>}
     </dl>}
     {row.note&&<p className="organizer-note">{row.note}</p>}
-    <section className="pet-events" aria-labelledby={'pet-events-'+row.id}>
-     <div className="pet-card-title"><h4 id={'pet-events-'+row.id}><LabelI18n text={"宠物事件"}/></h4>
-      <button type="button" className="secondary" onClick={()=>openEvent(row)} disabled={row.events.length>=petEventLimit}><Plus size={15} aria-hidden="true"/> <LabelI18n text={"新增事件"}/></button>
-     </div>
-     {row.events.length>=petEventLimit&&<p><LabelI18n text={"此档案最多保存"}/> {petEventLimit} <LabelI18n text={"条事件。"}/></p>}
-     {row.events.length>0&&<ul className="pet-event-list">{[...row.events].sort((a,b)=>
-      a.status!==b.status?(a.status==='planned'?-1:1):a.status==='planned'?a.date.localeCompare(b.date):b.date.localeCompare(a.date)
-     ).map(item=><li key={item.id}>
-      <div><strong>{eventName(item)}</strong><small><time dateTime={item.date}>{item.date}</time> · {petEventStatuses[item.status]}</small>
-       {item.note&&<p className="organizer-note">{item.note}</p>}</div>
-      <button type="button" className="secondary" aria-label={'编辑事件 '+eventName(item)+' '+item.date} onClick={()=>openEvent(row,item)}><LabelI18n text={"编辑"}/></button>
-     </li>)}</ul>}
-    </section>
-    <PrivateAttachments title="档案附件" noun="附件" empty="还没有档案附件。可上传疫苗本、报告或处方。"
+    </details>}
+    <PrivateAttachments title="档案附件" noun="附件" empty="暂无附件"
      className="pet-attachments" endpoint={organizerApi('pets')+'/files?pet='+row.id}/>
    </article>)}
   </div>

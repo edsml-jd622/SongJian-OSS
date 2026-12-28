@@ -1,6 +1,7 @@
 'use client';
 
 import { UiText as LabelI18n, LocalizedControl as ControlI18n } from "@/components/language";
+import {UiText} from './language';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CalendarDays, ChevronLeft, NotebookPen, Search, Sparkles, Upload } from 'lucide-react';
 import { confirmInterface } from '@/lib/language';
@@ -84,18 +85,18 @@ export default function Journal({onDirty}:{onDirty:(dirty:boolean)=>void}) {
  <div className="journal" data-writing={selected ? 'true' : 'false'}>
   <ControlI18n as="section" className="journal-library" aria-label="日记列表">
    <div className="journal-controls">
-    <label className="journal-search"><Search size={17}/><ControlI18n as="input" type="search" aria-label="搜索日记" placeholder="搜索标题或正文" value={search} maxLength={200} onChange={event=>setSearch(event.target.value)}/></label>
+    <label className="journal-search"><Search size={17}/><ControlI18n as="input" type="search" aria-label="搜索日记" placeholder="搜索日记" value={search} maxLength={200} onChange={event=>setSearch(event.target.value)}/></label>
     <ModuleTools label="日记工具"><button type="button" className="quiet" onClick={()=>setImporting(true)}><Upload size={16}/><LabelI18n text={"导入 Apple 日记"}/></button></ModuleTools>
    </div>
    {tab==='date'&&<div className="journal-date"><CalendarDays size={17}/><ModuleDateInput aria-label="按日期筛选" value={date} onChange={event=>setDate(event.target.value)}/></div>}
    {error && <p role="alert" className="journal-error">{error} <button className="quiet" onClick={()=>void load()}><LabelI18n text={"重试"}/></button></p>}
    <div className="journal-entries">
     {rows.map(row=><button key={row.id} type="button" aria-current={selected?.id===row.id ? 'true' : undefined} disabled={opening} onClick={()=>void open(row)}>
-     <time dateTime={row.date}>{row.date}</time><strong>{row.title || '无标题'}</strong>{row.excerpt && <small>{row.excerpt}</small>}
+     <strong>{row.title || row.excerpt || '无标题'}</strong><time dateTime={row.date}>{row.date}</time>{row.title && row.excerpt && row.title!==row.excerpt && <small>{row.excerpt}</small>}
     </button>)}
    </div>
    {loading && <p role="status"><LabelI18n text={"正在加载日记…"}/></p>}
-   {!loading && !error && !rows.length && <p className="muted"><LabelI18n text={search || date ? '没有符合条件的日记。' : '还没有日记。'}/></p>}
+   {!loading && !error && !rows.length && <p className="muted"><UiText text={search || date ? '没有符合条件的日记。' : '还没有日记。'}/></p>}
    {more && <button className="secondary" type="button" disabled={loading} onClick={()=>void load(rows.at(-1))}><LabelI18n text={"加载更多"}/></button>}
   </ControlI18n>
   <div className="journal-page">

@@ -1,6 +1,7 @@
 'use client';
 
 import { UiText as LabelI18n, LocalizedControl as ControlI18n } from "@/components/language";
+import {UiText} from './language';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { CalendarDays, CalendarRange, ChevronLeft, ChevronRight, ListTodo, Pencil, Sparkles } from 'lucide-react';
 import { confirmInterface } from '@/lib/language';
@@ -135,12 +136,12 @@ export default function Schedule(){
     {row.kind==='task'&&<input type="checkbox" aria-label={(done?'恢复待办 ':'完成待办 ')+row.title} checked={done} disabled={busy} onChange={()=>void toggle(row,when)}/>}
     <div className={done?'schedule-done':undefined}>
      <strong>{row.title}</strong>
-     <small>{row.kind==='task'?(when?shortDate(when)+(row.repeat==='none'?'':' · '+repeatLabels[row.repeat]):'无日期'):[row.start||'全天',row.end?'至 '+row.end:'',row.repeat==='none'?'':repeatLabels[row.repeat]].filter(Boolean).join(' · ')}</small>
+     <small>{row.kind==='task'?(when?shortDate(when)+(row.repeat==='none'?'':' · '+repeatLabels[row.repeat]):'无日期'):[row.start?row.start+(row.end?' – '+row.end:''):'全天',row.repeat==='none'?'':repeatLabels[row.repeat]].filter(Boolean).join(' · ')}</small>
      {row.place&&<small>{row.place}</small>}
      {row.note&&<p className="organizer-note">{row.note}</p>}
     </div>
     <span className="schedule-item-actions">
-     <button type="button" className="secondary" aria-label={'编辑 '+row.title} onClick={()=>open(selected,row)} disabled={busy}><Pencil size={15}/> <LabelI18n text={"编辑"}/></button>
+     <button type="button" className="secondary" aria-label={'编辑 '+row.title} onClick={()=>open(selected,row)} disabled={busy}><Pencil size={16} aria-hidden="true"/></button>
      {row.kind==='event'&&row.repeat==='none'&&<button type="button" className="secondary" aria-label={'奥莉改期 '+row.title} disabled={busy}
       onClick={event=>window.dispatchEvent(new CustomEvent('songjian-assistant-open',{detail:{
        trigger:event.currentTarget,scheduleTarget:{id:row.id,revision:row.revision,title:row.title},
@@ -156,11 +157,14 @@ export default function Schedule(){
  const day=byDay.get(selected);
  const tasks=data.entries.filter(row=>row.kind==='task'&&(includeDone||!taskChecked(row,taskDay(row,today))));
  return <section className="organizer" aria-labelledby="schedule-title">
-  <header className="organizer-head"><h2 id="schedule-title"><LabelI18n text={"日程"}/></h2></header>
+  <header className="organizer-head"><h2 id="schedule-title"><LabelI18n text={"日程"}/></h2>{view==="calendar"&&<label className="schedule-jump"><ControlI18n as="input" aria-label="跳到日期" type="date" min="1001-01-01" max="9998-12-31" value={selected} onChange={event=>select(event.target.value)}/></label>}</header>
   {message&&<p role="status">{message}</p>}
   {error&&<p role="alert" className="organizer-error">{error} <button type="button" className="secondary" onClick={()=>setRevision(value=>value+1)}><LabelI18n text={"重试"}/></button></p>}
   {loading&&<p role="status"><LabelI18n text={"正在读取安排…"}/></p>}
   {view==='calendar'&&<>
+   <section className="organizer-card" aria-labelledby="schedule-day">
+    <h3 id="schedule-day"><UiText text={selected===today?'今天的安排':shortDate(selected)+'的安排'}/></h3>{renderRows(day?.entries??[],day?.due??[],selected)}
+   </section>
    <section className="organizer-card schedule-calendar" aria-labelledby="schedule-month">
     <div className="schedule-month-bar">
      <h3 id="schedule-month">{monthTitle(month)}</h3>
@@ -178,11 +182,9 @@ export default function Schedule(){
       </button>;
      })}
     </div>
-    <label className="schedule-jump"><LabelI18n text={"跳到日期"}/><input type="date" min="1001-01-01" max="9998-12-31" value={selected} onChange={event=>select(event.target.value)}/></label>
+
    </section>
-   <section className="organizer-card" aria-labelledby="schedule-day">
-    <h3 id="schedule-day">{shortDate(selected)}<LabelI18n text={"的安排"}/></h3>{renderRows(day?.entries??[],day?.due??[],selected)}
-   </section>
+
   </>}
   {view==='agenda'&&<section className="organizer-card" aria-labelledby="schedule-nearby">
    <h3 id="schedule-nearby"><LabelI18n text={"未来 7 天"}/></h3>

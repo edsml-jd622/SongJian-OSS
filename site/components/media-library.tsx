@@ -101,7 +101,7 @@ export default function MediaLibrary({records,loading,onSaved,onRemove}:Props) {
   </dialog>}
   {tab==='recall'?<MediaRecall records={records} loading={loading} onOpen={openPreview}/>:<>
   <div className="media-controls">
-   <label className="media-query"><Search size={16}/><ControlI18n as="input" type="search" aria-label="搜索我的收藏" placeholder="搜索我的收藏" value={query} onChange={event=>{setQuery(event.target.value);setLimit(24);}}/></label>
+   <label className="media-query"><Search size={16}/><ControlI18n as="input" type="search" aria-label="搜索我的收藏" placeholder="搜索收藏" value={query} onChange={event=>{setQuery(event.target.value);setLimit(24);}}/></label>
    <ModuleFilter label="筛选与排序" active={Boolean(status||from||to||oldest)}>
     <label className="media-filter-wide"><LabelI18n text={"状态"}/><select value={status} onChange={event=>{setStatus(event.target.value);setLimit(24);}}>
      <option value=""><LabelI18n text={"全部状态"}/></option>{statuses.map(value=><option key={value} value={value}>{mediaStatus(kind,value)}</option>)}
@@ -119,8 +119,8 @@ export default function MediaLibrary({records,loading,onSaved,onRemove}:Props) {
     <Cover kind={kind} path={media?.item?.coverPath} imageId={record.imageId}/>
     <span className="media-card-info">
      <strong>{record.title}</strong>
+     <span className="media-card-meta"><span className="collection-state">{mediaStatus(kind,record.status)}</span><time dateTime={record.date}>{record.date}</time>{media?.rating&&<span aria-label={media.rating+' 星'}><Star size={12} fill="currentColor"/>{media.rating}</span>}</span>
      {(media?.item?.credit||media?.item?.year||media?.item?.category==='tv')&&<small>{[media.item.category==='tv'?'剧集':'',media.item.credit,media.item.year].filter(Boolean).join(' · ')}</small>}
-     <span className="media-card-meta"><span className="record-tag">{mediaStatus(kind,record.status)}</span><time dateTime={record.date}>{record.date}</time>{media?.rating&&<span aria-label={media.rating+' 星'}><Star size={12} fill="currentColor"/>{media.rating}</span>}</span>
      {notes&&<span className="media-excerpt">{notes}</span>}
     </span>
    </button>)}

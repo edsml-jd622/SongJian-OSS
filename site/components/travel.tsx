@@ -259,7 +259,7 @@ function TravelFootprints({ navigation }: { navigation: TravelNavigation }) {
   <div className="travel-searchbox">
    <ControlI18n as="form" className="travel-search" role="search" aria-label="搜索城市" onSubmit={search}>
     <label className="sr-only" htmlFor="travel-search"><LabelI18n text={"搜城市或已记录的地点"}/></label>
-    <ControlI18n as="input" id="travel-search" placeholder="搜城市或已记录的地点" maxLength={120} value={query} onChange={event => {
+    <ControlI18n as="input" id="travel-search" placeholder="搜索城市或地点" maxLength={120} value={query} onChange={event => {
      ++searchRun.current;
      setQuery(event.target.value); setResults(null); setSearchStatus('');
     }} />
@@ -304,7 +304,7 @@ function TravelFootprints({ navigation }: { navigation: TravelNavigation }) {
      {activeGroup && <button className="quiet" type="button" onClick={() => setFocus(null)}><LabelI18n text={"查看全部"}/></button>}</div>
     {loading && <p role="status"><LabelI18n text={"正在读取足迹…"}/></p>}
     {loadError && <p role="alert">{loadError} <button type="button" className="quiet" onClick={() => void reload()}><LabelI18n text={"重试"}/></button></p>}
-    {!loading && !loadError && !visible.length && <p>{year || trip ? '这些筛选条件下没有足迹。' : '搜索一座城市，或在地图上标记你的第一站。'}</p>}
+    {!loading && !loadError && !visible.length && <p>{year || trip ? '这些筛选条件下没有足迹。' : <LabelI18n text={"还没有足迹。"}/>}</p>}
     {!!(listedGroups.length || listed.length) && <ul className="travel-places">
      {listedGroups.map(group => <li key={group.id}><button type="button" onClick={() => selectGroup(group.id)}>
       <MapPin size={17}/><span>{group.name}<small>{level === 'country' && !aggregatingCities ? group.cityCount + ' 个城市 · ' : ''}{group.places.length} <LabelI18n text={"个地点"}/></small></span>
@@ -404,7 +404,7 @@ function TravelEditor({ editor, trips, plans, defaultTrip, defaultName, onClose,
     <label><LabelI18n text={"备注（可选）"}/><textarea rows={3} maxLength={1000} value={visit.note} onChange={event => setVisit({ ...visit, note: event.target.value })}/></label>
     {error && <p role="alert">{error}</p>}
    </fieldset>
-   <footer><button className="secondary" type="button" disabled={busy} onClick={onClose}><LabelI18n text={"取消"}/></button><button type="submit" className="primary" disabled={busy}>{busy ? '保存中…' : '保存到访'}</button></footer>
+   <footer><button className="secondary" type="button" disabled={busy} onClick={onClose}><LabelI18n text={"取消"}/></button><button type="submit" className="primary" disabled={busy}>{busy ? <LabelI18n text={"保存中…"}/> : '保存到访'}</button></footer>
   </form>
  </dialog>;
 }

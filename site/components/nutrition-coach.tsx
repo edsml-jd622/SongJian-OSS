@@ -32,6 +32,7 @@ export function CoachSettings({view,onClose,onSaved}:{view:View;onClose:()=>void
  </fieldset>{error&&<p role="alert">{error}</p>}</div><footer className="meal-composer-footer"><button type="button" className="secondary" disabled={busy} onClick={onClose}><UiText text="取消"/></button><button className="primary" disabled={busy}><UiText text={busy?'保存中…':'保存设置'}/></button></footer></form></FoodSheet>;
 }
 export default function NutritionCoach({date,onDate,refreshKey='',mode='daily',goalAction}:{goalAction?:React.ReactNode;date:string;onDate?:(date:string)=>void;refreshKey?:string;mode?:'daily'|'trends'}){
+ const [menu,setMenu]=useState(false);
  const [view,setView]=useState<View|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[details,setDetails]=useState(false),[settings,setSettings]=useState(false);
  const [selected,setSelected]=useState<string[]>([]),[batch,setBatch]=useState(false),[later,setLater]=useState('');
  const request=useRef(0),alive=useRef(true);
@@ -47,10 +48,11 @@ export default function NutritionCoach({date,onDate,refreshKey='',mode='daily',g
   const reminder=check&&!check.unknown&&check.date<view.today&&check.meals>0&&!check.complete&&!check.manualIncomplete&&check.date!==later&&(!check.total||!!check.missing?.length);
   const pending=view.days.slice(-15,-1).filter(d=>d.meals&&d.total&&!d.complete);
   return <div className="coach-daily-mark">
-   <div className="meal-settings-row">
+   <button className="icon-button diary-options" aria-label="饮食设置" onClick={()=>setMenu(true)}><Settings2 size={18}/></button>
+   {menu&&<FoodSheet title="饮食设置" onClose={()=>setMenu(false)}><div className="form-content meal-settings-row" onClick={e=>{if((e.target as HTMLElement).closest("button"))setMenu(false)}}>
     {goalAction}
     <button type="button" className="secondary" onClick={()=>setSettings(true)}><Settings2 size={17} aria-hidden="true"/><UiText text="餐次设置"/></button>
-   </div>
+   </div></FoodSheet>}
    {reminder&&<div className="meal-review-notice"><span>{check===yesterday?'昨天':check.date}{check.total?'未记录'+check.missing!.join('、'):'有餐食营养待补全'}</span>
     <div className="meal-coverage-options">
      {check.total&&check.missing?.map(meal=><button type="button" key={meal} className="quiet" disabled={busy} onClick={()=>void act({action:'skipMeal',hash:view.hash,date:check.date,meal})}><LabelI18n text={"没吃"}/>{meal}</button>)}

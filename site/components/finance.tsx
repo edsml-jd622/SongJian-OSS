@@ -1,10 +1,12 @@
 'use client';
 import { UiText as LabelI18n, LocalizedControl as ControlI18n } from "@/components/language";
+import {UiText} from './language';
 import { takeAssistantPageAction } from '@/lib/assistant-page-action';
 
 import { useEffect, useState } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Download, Upload, Repeat, Sparkles, Wallet } from 'lucide-react';
 import FinanceEditor, { type FinanceDraft } from './finance-editor';
+import ModuleTools from './module-tools';
 import FinanceImport from './finance-import';
 import SpaceThemeIcon from './space-theme-icon';
 import { spaceApi } from './use-space-data';
@@ -30,8 +32,8 @@ function LedgerTotals({ groups }: { groups: FinancePage['groups'] }) {
  const summaries = [...totals].map(([currency, total]) =>
   <div className="finance-metric-group" key={currency}>
    <dl>
-    <div><dt><LabelI18n text={"收入"}/></dt><dd>{financeMoney(total.income, currency)}</dd></div>
     <div><dt><LabelI18n text={"支出"}/></dt><dd>{financeMoney(total.expense, currency)}</dd></div>
+    <div><dt><LabelI18n text={"收入"}/></dt><dd>{financeMoney(total.income, currency)}</dd></div>
     <div><dt><LabelI18n text={"结余"}/></dt><dd>{financeMoney(total.income - total.expense, currency)}</dd></div>
    </dl>
    <details><summary><LabelI18n text={"分类汇总"}/></summary>
@@ -50,14 +52,20 @@ function SubscriptionTotals({ plans, today }: { plans: FinanceSubscription[]; to
  const yearly = new Map<FinanceCurrency, number>();
  for (const plan of plans) yearly.set(plan.currency, (yearly.get(plan.currency) ?? 0) + financeYearly(plan));
  const nextWeek = financeDateShift(today, 7);
+ const next=plans.find(p=>p.dueDate>=today);
  const overdue = plans.filter(plan => plan.dueDate < today).length;
  const imminent = plans.filter(plan => plan.dueDate >= today && plan.dueDate <= nextWeek).length;
  return <div className="finance-metrics">
-  <div className="finance-due-summary"><span><LabelI18n text={"未来 7 天"}/> <b>{imminent} <LabelI18n text={"项"}/></b></span><span><LabelI18n text={"逾期未确认"}/> <b>{overdue} <LabelI18n text={"项"}/></b></span></div>
-  <details className="finance-summary"><summary><LabelI18n text={"费用估算"}/></summary>
+  <div className="finance-due-summary">
+   {next&&<div className="renew-next"><span>{next.dueDate===today?<UiText text='今天续费'/>:<><UiText text='下次续费'/> · {next.dueDate}</>}</span><strong>{next.name}</strong><b>{financeMoney(next.amount,next.currency)}</b></div>}
+   <div className="renew-cost">{[...yearly].map(([currency,amount])=><span key={currency}><LabelI18n text={"月均估算"}/> <b>{financeMoney(amount/12,currency)}</b></span>)}</div>
+   {imminent>1&&<span><LabelI18n text={"未来 7 天"}/> {imminent} <LabelI18n text={"项"}/></span>}
+   {overdue>0&&<strong role="status"><LabelI18n text={"逾期未确认"}/> {overdue} <LabelI18n text={"项"}/></strong>}
+  </div>
+  <details className="finance-summary"><summary><LabelI18n text={"全年估算"}/></summary>
    <div className="finance-summary-groups">{[...yearly].map(([currency, amount]) =>
     <div className="finance-metric-group" key={currency}><dl>
-     <div><dt><LabelI18n text={"月均估算"}/></dt><dd>{financeMoney(amount / 12, currency)}</dd></div>
+
      <div><dt><LabelI18n text={"全年估算"}/></dt><dd>{financeMoney(amount, currency)}</dd></div>
     </dl></div>)}</div>
   </details>
@@ -83,7 +91,7 @@ export default function Finance({ view }: { view: View }) {
  const current = result?.key === key ? result : undefined;
  const ledger = current?.ledger;
  const plans = current?.plans;
- const active = plans?.filter(plan => plan.state === 'active') ?? [];
+ const active = (plans?.filter(plan => plan.state === 'active') ?? []).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
  const inactive = plans?.filter(plan => plan.state !== 'active') ?? [];
  useEffect(() => {
   const controller = new AbortController();
@@ -162,9 +170,9 @@ export default function Finance({ view }: { view: View }) {
      if (financeMonth.safeParse(event.target.value).success) { selectMonth(event.target.value); setNotice(''); }
     }}/>
    </div>}
-   <div className="finance-heading-actions">
-    {view === 'ledger' && <ControlI18n as="button" type="button" className="finance-icon" aria-label="导入账单" title="导入账单" onClick={() => setImporting(true)}><Upload size={19}/></ControlI18n>}
-    <ControlI18n as="button" type="button" className="finance-icon" aria-label={view === 'ledger' ? '导出整月流水' : '导出订阅'} title="导出 JSON" disabled={!current || !!current.error || exporting} onClick={() => void exportData()}><Download size={19}/></ControlI18n>
+   <div className="finance-heading-actions"><ModuleTools label={view==="ledger"?"记账工具":"订阅工具"}>
+    {view === 'ledger' && <ControlI18n as="button" type="button" className="quiet" aria-label="导入账单" title="导入账单" onClick={() => setImporting(true)}><Upload size={17}/><LabelI18n text={"导入账单"}/></ControlI18n>}
+    <ControlI18n as="button" type="button" className="quiet" aria-label={view === 'ledger' ? '导出整月流水' : '导出订阅'} title="导出 JSON" disabled={!current || !!current.error || exporting} onClick={() => void exportData()}><Download size={17}/>{view==="ledger"?"导出整月流水":"导出订阅"}</ControlI18n></ModuleTools>
    </div>
   </header>
   {notice && <p role="status" className="finance-hint">{notice}</p>}
@@ -178,7 +186,7 @@ export default function Finance({ view }: { view: View }) {
     <li className="finance-row" key={entry.id}><button type="button" className="finance-row-open" onClick={() => setDraft({ action: 'entry', item: entry })}>
      <span className="finance-row-icon" data-kind={entry.kind}>{entry.kind === 'income' ? <ArrowDownLeft size={17}/> : <ArrowUpRight size={17}/>}</span>
      <span className="finance-row-text"><strong>{entry.name}</strong><small>{entry.date} · {entry.category}{entry.account ? ' · ' + entry.account : ''}{entry.subscriptionId ? ' · 订阅扣款' : ''}</small></span>
-     <span className="finance-row-value" data-kind={entry.kind}><b>{entry.kind === 'income' ? '+' : '−'}{financeMoney(entry.amount, entry.currency)}</b><small>{financeKinds[entry.kind]}</small></span>
+     <span className="finance-row-value" data-kind={entry.kind}><b>{entry.kind === 'income' ? '+' : '−'}{financeMoney(entry.amount, entry.currency)}</b><small className="finance-visually-hidden">{financeKinds[entry.kind]}</small></span>
     </button>
     {entry.kind==='expense'&&entry.subscriptionId===null&&<ControlI18n as="button" type="button" className="finance-icon finance-correct"
      aria-label={'奥莉更正 '+entry.name} title="奥莉更正支出" onClick={event=>{

@@ -40,3 +40,4 @@ export default function RootLayout({
     </html>
   );
 }
+import "./module-simplicity.css";

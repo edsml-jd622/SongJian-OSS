@@ -30,3 +30,85 @@
 .goal-log article{display:grid;gap:8px;padding:16px 4px;border-bottom:1px solid #899f9633;font-size:14px;font-variant-numeric:tabular-nums}
 .goal-log small{color:var(--muted)}
 @media(max-width:360px){.meal-diary .diary-empty-meal:has(+.day-mode-trigger){padding-left:10px;gap:7px;padding-right:113px}.meal-diary .diary-empty-meal+.day-mode-trigger{padding:0 7px;right:6px}}
+
+/* Daily view: keep status and primary figures visible at phone widths. */
+.meal-diary .day-nutrition{position:relative;padding:16px}
+.meal-diary .day-energy{gap:6px}
+.meal-diary .balance{text-align:right}
+.meal-diary .day-energy strong{font-size:clamp(24px,7vw,34px)}
+.meal-diary .day-energy>div>div{margin:3px 0}
+.meal-diary .energy-line{display:block;width:100%;height:6px;accent-color:var(--accent,#408570);margin:8px 0}
+.meal-diary .day-macros{margin-top:10px;padding-top:10px}
+.meal-diary .day-macro small{display:inline}
+.meal-diary .day-macro strong{font-size:19px}
+.meal-diary .diary-options{position:absolute;top:-46px;right:0;width:44px;height:44px}
+.meal-diary .day-mode-bar{padding-inline:44px;flex-wrap:wrap;min-height:48px}
+.meal-diary .diary-meal-heading,.meal-diary .diary-empty-meal{padding-block:11px;gap:10px}
+.meal-diary .meal-names{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+.meal-diary .diary-meal-heading .meal-kcal{font-size:14px;white-space:nowrap}
+.compact-actions{display:grid;gap:10px}
+.compact-actions button{min-height:44px}
+.today-card-heading button:after{content:"";position:absolute;inset:0}
+.today-card{position:relative}
+.today-card-heading button{position:static}
+.meal-diary .diary-date-nav{margin-bottom:4px}
+.meal-diary .diary-date-nav:not(:has(+.day-mode-bar)){margin-bottom:48px}
+.meal-diary .energy-line{appearance:none;border:0;border-radius:8px;background:#81958b30;overflow:hidden}
+.meal-diary .energy-line::-webkit-progress-bar{background:transparent}
+.meal-diary .energy-line::-webkit-progress-value{background:#478a77;border-radius:8px}
+.meal-diary .energy-line::-moz-progress-bar{background:#478a77}
+.meal-diary .day-nutrition .day-macros{padding-top:4px;border:0}
+.meal-diary .day-nutrition .day-macro{gap:4px}
+.meal-diary .day-nutrition .meal-coverage-options{margin-top:6px}
+.meal-diary .day-nutrition .coach-daily-mark{margin-top:0}
+.meal-diary .day-nutrition .meal-coverage-options:empty{display:none}
+.meal-diary .diary-toolbar{margin-block:10px}
+@media(max-width:700px){
+ .unified-board .today-view .today-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 6px;padding:11px 14px;cursor:pointer}
+ .today-view .today-card-heading{gap:4px}
+ .today-view .today-card-heading button{background:transparent;width:20px;height:24px;margin-right:auto}
+ .today-view .today-card-heading>span{gap:4px}
+ .today-view .today-card .today-number{font-size:24px;margin:0}
+ .today-view .today-card>:is(p,.macro-row,.today-note){grid-column:1/-1;margin:0}
+ .today-view .today-card .macro-row{padding-top:6px;margin-top:4px}
+ .today-view .today-grid{gap:8px}
+ .unified-board .today-view{gap:10px}
+ .unified-board .today-view .today-plan{padding:12px 14px}
+}
+
+
+/* Two-action menus share FoodSheet behavior without the full-height editor layout. */
+dialog.entry-dialog.food-sheet:has(> .form-content:is(.compact-actions,.meal-settings-row)){
+  inset:0;
+  margin:auto;
+  width:min(420px,calc(100vw - 32px));
+  height:fit-content;
+  min-height:0;
+  max-height:calc(100dvh - 24px);
+  border-radius:22px;
+}
+.food-sheet:has(> .form-content:is(.compact-actions,.meal-settings-row)) > .food-sheet-heading{
+  padding:10px 16px 10px 20px;
+  gap:12px;
+}
+.food-sheet:has(> .form-content:is(.compact-actions,.meal-settings-row)) > .food-sheet-heading h2{
+  font-size:18px;line-height:1.4;overflow-wrap:anywhere;margin:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.food-sheet:has(> .form-content:is(.compact-actions,.meal-settings-row)) > .food-sheet-heading .icon-button{
+  position:static;transform:none;flex:none;width:44px;height:44px;
+}
+dialog.food-sheet > .form-content:is(.compact-actions,.meal-settings-row){
+  display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;
+  align-content:start;flex:0 1 auto;height:auto;min-height:0;
+  padding:14px 16px max(16px,env(safe-area-inset-bottom));margin:0;gap:10px;
+}
+dialog.food-sheet > .form-content:is(.compact-actions,.meal-settings-row) > button{
+  display:flex;align-items:center;justify-content:flex-start;gap:10px;
+  width:100%;min-height:48px;height:auto;padding:12px 16px;margin:0;
+}
+@media(max-width:700px){
+  dialog.entry-dialog.food-sheet:has(> .form-content:is(.compact-actions,.meal-settings-row)){
+    width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;
+  }
+}

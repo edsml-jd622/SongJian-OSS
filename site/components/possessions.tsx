@@ -186,12 +186,12 @@ export default function Possessions() {
         {rateError&&<button className="quiet" type="button" onClick={()=>setRateAttempt(value=>value+1)}><LabelI18n text={"重试汇率"}/></button>}</div>)}
     </ControlI18n>}
     {['daily','price'].includes(sort)&&!currency&&currencies.length>1&&<p className="possessions-notice"><LabelI18n text={"不同币种分别排序。"}/></p>}
-    {!visible.length&&<p className="possessions-notice" role="status">{loading?'正在加载物品…':rows.length?'没有符合条件的物品。':'还没有物品，可以用底栏加号记下第一件。'}</p>}
+    {!visible.length&&<p className="possessions-notice" role="status">{loading?'正在加载物品…':rows.length?'没有符合条件的物品。':<LabelI18n text={"还没有物品。"}/>}</p>}
     <div className="possessions-rows">{visible.slice(0,limit).map(({item,days,daily})=>
      <button key={item.id} className="possession-row" type="button" aria-current={selected?.id===item.id||undefined} disabled={opening||saving} onClick={()=>void open(item.id)}>
       <span className="possession-card-top">
        <ItemCover item={item}/>
-       <small className="possession-state" data-status={item.status}>{statusText[item.status]}</small>
+       <small className={item.status==='active'?'sr-only':'possession-state'} data-status={item.status}>{statusText[item.status]}</small>
       </span>
       <strong className="possession-card-name" title={item.name}>{item.name}</strong>
       <span className="possession-card-meta">

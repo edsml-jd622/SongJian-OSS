@@ -1,0 +1,59 @@
+/* Personal modules: readable lists and short action sheets */
+.space-shell .journal-entries button{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:10px;min-height:48px}
+.space-shell .journal-entries strong{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.space-shell .journal-entries time{font-size:12px;font-variant-numeric:tabular-nums}
+.space-shell .journal-entries small{grid-column:1/-1;line-height:1.55}
+.space-shell .media-card .media-card-info{gap:5px;flex:1}
+.space-shell .media-card .media-card-meta time{font-size:12px;margin-inline-start:auto;order:2}
+.space-shell .media-card .media-excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.media-card .collection-state{font-weight:650;color:var(--space-accent,currentColor)}
+.space-shell .possession-card-meta{gap:4px;flex-wrap:wrap}
+.space-shell .possession-card-name{line-height:1.35;overflow-wrap:anywhere}
+.space-shell .finance-metric-group dl{flex-wrap:wrap}
+.space-shell .finance-metric-group dl>div{flex:1 1 76px}
+.finance-metrics>.finance-metric-group dl>div:first-child dd{font-size:clamp(18px,3vw,24px)}
+.finance .finance-due-summary{display:grid;gap:8px;overflow-wrap:anywhere}
+.renew-next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline}
+.renew-next span{grid-column:1/-1;font-size:13px}
+.renew-next strong,.renew-next b{font-size:18px}
+.renew-cost{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px}
+.finance .finance-row-value b,.renew-next b{font-variant-numeric:tabular-nums}
+.space-shell .organizer-head:has(.schedule-jump){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.space-shell .organizer-head .schedule-jump{width:min(165px,100%);min-width:0}
+.space-shell .organizer-head .schedule-jump input{min-width:0;width:100%;height:44px}
+.space-shell .organizer .schedule-item-actions button,.space-shell .pet-card button[aria-label^="编辑"]{min-width:44px;min-height:44px;justify-content:center;padding-inline:10px}
+.space-shell .organizer .schedule-items small{margin-top:4px}
+.space-shell .pet-grid .pet-card{grid-template-columns:58px minmax(0,1fr);grid-template-rows:auto auto;align-content:start;gap:6px 12px}
+.pet-card>.pet-portrait{grid-area:1/1/3/2;align-self:center;width:58px;height:58px;aspect-ratio:1;border-radius:50%}
+.pet-card>.pet-portrait img{object-fit:cover}
+.pet-card>.pet-card-title,.pet-card>p{grid-column:2}
+.pet-card>:not(.pet-portrait,.pet-card-title,p){grid-column:1/-1;min-width:0}
+.pet-card>.pet-events{margin-top:8px}
+.pet-profile-more summary,.gym-mobile-panel summary{cursor:pointer;line-height:24px;padding-block:10px;font-weight:600}
+.pet-card .care-list small{margin-top:3px}
+.space-shell .photo-page-toolbar>div{display:flex;gap:8px;flex-wrap:wrap}
+dialog.food-sheet:has(> .form-content > .gym-mobile-panel){height:fit-content;max-height:90dvh;inset:0;margin:auto;width:min(100%,520px)}
+dialog.food-sheet .form-content>.gym-mobile-panel{padding:0;border:none}
+@media(max-width:700px){
+ .space-shell .travel-module>.travel-map-frame:not([data-picking=true]){min-height:245px;height:clamp(245px,39dvh,390px)}
+ .space-shell .organizer{gap:10px}
+ dialog.food-sheet:has(> .form-content > .gym-mobile-panel){margin:auto 0 0}
+}
+.space-shell .finance .finance-metric-group dl>div{flex:1 1 max-content;max-width:100%;min-width:0}
+.space-shell .finance .finance-metric-group dd{width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.space-shell .possessions-rows .possession-card-category{justify-self:start;width:fit-content;max-width:100%;background:transparent;padding:0;font-weight:400}
+.space-shell .organizer .schedule-item-actions{display:flex;align-items:center;flex-wrap:wrap;max-width:52%}
+.space-shell .organizer .schedule-item-actions button{padding:6px 8px;min-width:44px}
+@media(max-width:360px){
+ .space-shell .finance .finance-metrics>.finance-metric-group dl>div:first-child{flex-basis:100%;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+ .space-shell .finance .finance-metrics>.finance-metric-group dl>div+div{flex:1 1 43%}
+}
+@media(max-width:700px){
+ body:has(.assistant-launch[data-positioned="false"]) .space-shell .space-header .space-brand{height:44px;width:fit-content}
+ .assistant-float .assistant-launch[data-positioned="false"]{
+   position:fixed;inset:calc(env(safe-area-inset-top,0px) + 4px) calc(60px + env(safe-area-inset-right,0px)) auto auto;
+   width:44px;height:44px;min-width:44px;min-height:44px;box-shadow:none;
+ }
+ [data-space-theme] .assistant-float .assistant-launch[data-positioned="false"] .island-character-icon{inline-size:36px;block-size:36px}
+ body:has(.space-account[open]) .assistant-float .assistant-launch[data-positioned="false"]{visibility:hidden}
+}

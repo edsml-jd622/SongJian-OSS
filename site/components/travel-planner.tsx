@@ -305,7 +305,7 @@ export default function TravelPlanner({ onDirty, navigation }: {
      {item.firstDate && ' · ' + item.firstDate}{item.lastDate && item.lastDate !== item.firstDate && ' 至 ' + item.lastDate}</small>
    </button></li>)}</ControlI18n>}
   {!draft && showImport && <ControlI18n as="section" className="travel-plan-card travel-import" aria-label="导入预览">
-   <p><LabelI18n text={"选择挪威行程同类格式的 HTML，预览日期、安排、住宿和地图链接。带坐标的链接可直接在地图上显示。"}/></p>
+   <p><LabelI18n text={"上传行程 HTML 后可预览，含坐标的地点可在地图上查看。"}/></p>
    <label><LabelI18n text={"行程年份"}/><input type="number" min={1900} max={2200} value={importYear || ''} onChange={event => { setImportYear(Number(event.target.value)); setImported(null); }}/></label>
    <label><LabelI18n text={"行程 HTML"}/><input type="file" data-assistant-import accept=".html,.htm,text/html" onChange={event => { void readFile(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }}/></label>
    {imported && <div>
@@ -477,7 +477,7 @@ function PlanDayEditor({ day, trip, editable, tickets, flightEnabled, disabled, 
       </div>
      </div>
     </li>)}</ol>}
-    {!day.stops.length && !editing && <p>{editable ? '添加景点、交通、住宿或其他安排。' : '当天暂无安排。'}</p>}
+    {!day.stops.length && !editing && <p><LabelI18n text={"暂无安排。"}/></p>}
     {editing && <form className="travel-stop-editor" onSubmit={saveStop}>
      <fieldset disabled={disabled}>
       <h4 id="travel-stop-editor-title" tabIndex={-1} ref={focusEditorHeading}><LabelI18n text={"编辑安排"}/></h4>
