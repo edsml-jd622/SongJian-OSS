@@ -1,0 +1,68 @@
+.sj-count{font-variant-numeric:tabular-nums}
+.sj-glide{position:absolute;display:block;height:3px;border-radius:4px;background:var(--space-accent,#448574);pointer-events:none;transform-origin:left;z-index:2}
+.space-module-track,.meal-nav-capsule{position:relative}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-sj-still]) :is(.space-shell,.meal-bottom-nav,.food-sheet,.finance-dialog,.organizer-dialog,.travel-dialog,.media-editor,.possessions-dialog) button:not(:disabled){
+  transition-property:background-color,color,border-color,box-shadow,scale;
+  transition-duration:150ms,150ms,150ms,150ms,130ms;
+  transition-timing-function:ease-out;
+ }
+ html:not([data-sj-still]) :is(.space-shell,.meal-bottom-nav,.food-sheet,.finance-dialog,.organizer-dialog,.travel-dialog,.media-editor,.possessions-dialog) button:not(:disabled):active{scale:.965}
+ html:not([data-sj-still]) .space-shell .dashboard{transition:scale 290ms cubic-bezier(.2,.78,.24,1);transform-origin:center min(42dvh,50%)}
+ html:not([data-sj-still]):has(dialog:is(.food-sheet,.media-editor,.finance-dialog,.organizer-dialog,.module-filter-modal,.travel-dialog,.possessions-dialog)[open]) .space-shell .dashboard{
+  scale:var(--sj-depth,.96);
+ }
+ html:not([data-sj-still]) dialog:is(.food-sheet,.media-editor,.finance-dialog,.organizer-dialog,.travel-dialog,.possessions-dialog)[open]::backdrop{
+  background:rgba(15,32,28,.31);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  animation:sj-shade 240ms ease-out;
+ }
+ html:not([data-sj-still]) .media-recall-deck .media-recall-card{animation:sj-turn 460ms cubic-bezier(.21,.68,.22,1) both;backface-visibility:hidden}
+ html:not([data-sj-still]) .prep .prep-list{animation:sj-version 315ms ease-out}
+ html:not([data-sj-still]) .schedule-items>li:has(.schedule-done){opacity:.68;transition:opacity 220ms}
+ html:not([data-sj-still]) .schedule-items .schedule-done{animation:sj-check 210ms ease-out}
+ html:not([data-sj-still]) .diary-meal-slot>.diary-meal-card{animation:sj-new-row 220ms ease-out}
+ html:not([data-sj-still]) dialog:is(.food-sheet,.media-editor,.finance-dialog,.organizer-dialog,.travel-dialog,.possessions-dialog,.module-filter-modal) header{touch-action:pan-x pinch-zoom;cursor:grab}
+ html:not([data-sj-still]) .journal-page,html:not([data-sj-still]) .possession-detail,html:not([data-sj-still]) .media-recall-card{touch-action:pan-y pinch-zoom}
+}
+@keyframes sj-turn{
+ 0%{transform:perspective(950px) translateX(24px) rotateY(-88deg) scale(.94);opacity:.24}
+ 78%{transform:perspective(950px) rotateY(3deg);opacity:1}
+ 100%{transform:perspective(950px) rotateY(0)}
+}
+@keyframes sj-version{from{transform:perspective(860px) rotateY(28deg) translateX(12px);opacity:.25}to{transform:none;opacity:1}}
+@keyframes sj-shade{from{opacity:0}to{opacity:1}}
+@keyframes sj-new-row{from{opacity:0;translate:0 8px}}
+@keyframes sj-check{50%{translate:3px 0}}
+:where(.journal,.possessions-grid):has([data-under]){position:relative;isolation:isolate}
+.space-shell :is(.journal-library,.possessions-list)[data-under]{
+ display:block!important;position:absolute;inset:0 0 auto;max-height:calc(100dvh + 100%);overflow:hidden;
+ translate:var(--sj-x,-30vw) var(--sj-y,0px);pointer-events:none;opacity:.8;z-index:0;
+}
+.space-shell :is(.journal-page,.possession-detail)[data-sliding]{
+ position:relative;z-index:1;min-height:80dvh;background:var(--paper,#fafbf9);
+ box-shadow:-12px 0 32px #172a271e;
+}
+[data-sliding]{user-select:none;will-change:translate}
+html:has([data-sliding]) .space-shell .dashboard{transition:none}
+/* A solid surface keeps the list readable only in the revealed portion. */
+.space-shell :is(.journal-page,.possession-detail)[data-sliding]{background-color:#f7faf9;z-index:3;overflow:clip}
+[data-space-theme="animal-island"] .space-shell :is(.journal-page,.possession-detail)[data-sliding]{background-color:#fffbee}
+[data-space-theme="hyrule"] .space-shell :is(.journal-page,.possession-detail)[data-sliding]{background-color:#f3efe0}
+[data-space-theme="shinobi"] .space-shell :is(.journal-page,.possession-detail)[data-sliding]{background-color:#fcf6eb}
+[data-space-theme="grand-line"] .space-shell :is(.journal-page,.possession-detail)[data-sliding]{background-color:#fff7e7}
+.space-shell [data-under] :is(.journal-controls,.possessions-filters){visibility:hidden}
+
+.sj-theme-strip{min-width:0;max-width:100%}
+.sj-theme-options{display:flex;gap:10px;scroll-snap-type:x mandatory;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:5px 3px 10px}
+.sj-theme-options .sj-swatch{position:relative;display:grid;align-content:space-between;justify-items:start;flex:0 0 113px;min-height:88px;padding:12px;gap:10px;text-align:start;scroll-snap-align:start;border-radius:16px;border:1px solid #65766e3b;cursor:pointer;background:linear-gradient(145deg,#f8fffd,#c8e3dc);color:#204c42;font-weight:650;font-size:14px}
+.sj-theme-options .sj-swatch[data-palette=animal-island]{background:linear-gradient(145deg,#fff5ce,#c1e6af);color:#645029}
+.sj-theme-options .sj-swatch[data-palette=hyrule]{background:linear-gradient(145deg,#2a6359,#113631);color:#f9df95}
+.sj-theme-options .sj-swatch[data-palette=shinobi]{background:linear-gradient(145deg,#fcdfb8,#eaa57f);color:#722e21}
+.sj-theme-options .sj-swatch[data-palette=grand-line]{background:linear-gradient(145deg,#c5e7f1,#f8e6b3);color:#183f68}
+.sj-swatch svg:last-child{position:absolute;right:10px;top:12px}
+.sj-theme-options .sj-swatch[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-sj-still]) .sj-theme-options .sj-swatch[aria-pressed=true]{animation:sj-version 325ms ease-out}
+ html:not([data-sj-still]) .cinema-viewer-image:not(.is-zoomed) img{animation:sj-photo-in 290ms ease-out}
+}
+@keyframes sj-photo-in{from{transform:perspective(1200px) rotateY(-9deg) translateX(10px);opacity:.65}}

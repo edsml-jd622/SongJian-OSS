@@ -7,7 +7,7 @@ export const spaceThemes = {
 } as const;
 
 export type SpaceTheme = keyof typeof spaceThemes;
-export const spaceThemeOptions: SpaceTheme[] = ['songjian'];
+export const spaceThemeOptions: SpaceTheme[] = Object.keys(spaceThemes) as SpaceTheme[];
 
 export function readSpaceTheme(value?: string | null): SpaceTheme {
  return spaceThemeOptions.find(theme => theme === value) ?? 'songjian';

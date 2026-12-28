@@ -25,6 +25,12 @@ export async function route(account,opts={},user=account){
  globalThis.mockUser=user;
  return runWithSpace(account,()=> (opts.method==='POST'?POST:GET)(new Request(origin+'/api/space-preferences',{...opts,headers:{origin,...(!new Headers(opts.headers).has('x-private-space')?{'x-private-space':account.id}:{}),...opts.headers}})))
 }
+for(const value of ['songjian','animal-island','hyrule','shinobi','grand-line']){
+ const account=space('theme-'+value);
+ const response=await route(account,{method:'POST',body:JSON.stringify({name:'theme',expected:null,value})});
+ assert.equal(response.status,200);
+ assert.equal((await (await route(account)).json()).theme.value,value);
+}
 const post=(data,headers={})=>route(a,{method:'POST',headers,body:JSON.stringify(data)});
 const theme={name:'theme',expected:null,value:'songjian'};
 assert.equal((await route(a,{},b)).status,403);

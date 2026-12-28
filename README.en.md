@@ -63,7 +63,7 @@ Includes 5,854 food items. Images are decoded on-device. Barcode lookups send th
 
 ## My space and preference sync
 
-Search settings in My space. Language, reduced motion, navigation and theme sync per account. The public package includes the classic theme. Voice services and push notifications require separate setup. Basic settings work without AI. Changes made while offline stay in browser storage until you reconnect, focus the page or the next foreground check runs. If two devices edit the same setting, choose the cloud or local value. Clearing browser storage discards unsent changes.
+Search settings in My space. Language, reduced motion, navigation and theme sync per account. Choose Songjian Classic (default), Animal Island, Hyrule, Shinobi Scroll or Grand Line under Appearance. Animal Island uses Lucide icons for its animals and navigation. Voice services and push notifications require separate setup. Basic settings work without AI. Changes made while offline stay in browser storage until you reconnect, focus the page or the next foreground check runs. If two devices edit the same setting, choose the cloud or local value. Clearing browser storage discards unsent changes.
 
 Before upgrading, back up your installation and apply the application database migrations through 0039 to every member database, using the instructions for your deployment. This migration does not apply to the authentication or shared food databases.
 

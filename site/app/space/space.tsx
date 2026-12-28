@@ -1,4 +1,5 @@
 'use client';
+import {Rabbit,Bird,Cat} from 'lucide-react';
 import { UiText as LabelI18n } from "@/components/language";
 import { confirmInterface } from '@/lib/language';
 import { UiText, LocalizedControl, LanguageSwitch, useLanguage } from '@/components/language';
@@ -144,29 +145,7 @@ export default function Space() {
  {section === 'overview' ? <OverviewHeading title={active.name}/> :
   <h1><UiText text={section==='meal'?mealTab==='calendar'?'日历':mealTab==='statistics'?'统计':mealTab==='foods'?'食物库':active.name:active.name}/></h1>}
  <div className="dashboard-actions">{['overview','fitness'].includes(section)&&<DailyShareButton date={today()} scope={section==='fitness'?'fitness':'both'}/>}{(section==='overview'||section==='fitness')&&<button className={'primary ' + (section === 'overview' ? 'overview-desktop-add' : '')} onClick={() => start()}><Plus size={17} /> {<UiText text={actionLabel}/>}</button>}</div>
- {section === 'overview' && <div className="island-villager-strip" role="img" aria-label={'皮耶罗、章丸丸和奥莉'}>
-  <span className="island-villager-portrait"><span className="island-art island-dancer island-art--sheep">
-   <span className="island-dance-part" data-part="feet-left"/>
-   <span className="island-dance-part" data-part="feet-right"/>
-   <span className="island-dance-part" data-part="arm-left"/>
-   <span className="island-dance-part" data-part="arm-right"/>
-   <span className="island-dance-part" data-part="body"/>
-  </span></span>
-  <span className="island-villager-portrait"><span className="island-art island-dancer island-art--octopus">
-   <span className="island-dance-part" data-part="feet-left"/>
-   <span className="island-dance-part" data-part="feet-right"/>
-   <span className="island-dance-part" data-part="arm-left"/>
-   <span className="island-dance-part" data-part="arm-right"/>
-   <span className="island-dance-part" data-part="body"/>
-  </span></span>
-  <span className="island-villager-portrait"><span className="island-art island-dancer island-art--cat">
-   <span className="island-dance-part" data-part="feet-left"/>
-   <span className="island-dance-part" data-part="feet-right"/>
-   <span className="island-dance-part" data-part="arm-left"/>
-   <span className="island-dance-part" data-part="arm-right"/>
-   <span className="island-dance-part" data-part="body"/>
-  </span></span>
- </div>}</div>}
+ {section === 'overview' && <div className="island-villager-strip" aria-hidden="true"><Rabbit/><Bird/><Cat/></div>}</div>}
  {section!=='journal' && section!=='possessions' && section!=='travel' && !financeModule && error && <div role="alert" className="alert">{<UiText text={error}/>}<button onClick={() => void refresh()}><UiText text="重试"/></button></div>}{message && <div className="toast" role="status"><Check size={16} />{<UiText text={message}/>}</div>}
  <UndoDelete pending={deletions.pending} undo={deletions.undo}/>
  {section === 'journal' && <Suspense fallback={<p role='status'><LabelI18n text={"正在打开日记…"}/></p>}><Journal onDirty={setJournalDirty}/></Suspense>}

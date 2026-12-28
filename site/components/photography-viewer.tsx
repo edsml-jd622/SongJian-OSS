@@ -1,4 +1,5 @@
 'use client';
+import {exitCard} from './studio-motion';
 import { UiText, LocalizedControl } from '@/components/language';
 import { useEffect,useRef,useState } from 'react';
 import { ChevronLeft,ChevronRight,Download,Expand,Minimize,Share2,X,ZoomIn,ZoomOut } from 'lucide-react';
@@ -17,7 +18,7 @@ export default function PhotographyViewer({photos,index,onIndex,onClose}:{photos
   closing.current=true;
   // Finish leaving native fullscreen before removing its dialog on mobile WebKit.
   try{if(shell.current&&document.fullscreenElement===shell.current&&typeof document.exitFullscreen==='function')await document.exitFullscreen();}catch{}
-  dialog.current?.close();
+  exitCard(dialog.current,()=>dialog.current?.close());
  }
  async function fullscreen(){
   try{if(document.fullscreenElement)await document.exitFullscreen();else if(shell.current?.requestFullscreen)await shell.current.requestFullscreen();else{setFull(value=>!value);setStatus('当前浏览器不支持系统全屏，已切换沉浸浏览。');}}catch{setFull(value=>!value);setStatus('系统全屏不可用，已切换沉浸浏览。');}

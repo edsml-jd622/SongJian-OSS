@@ -1,6 +1,7 @@
 'use client';
 import { UiText as LabelI18n, LocalizedControl as ControlI18n } from "@/components/language";
 import {UiText} from './language';
+import {Count} from './studio-motion';
 import { takeAssistantPageAction } from '@/lib/assistant-page-action';
 
 import { useEffect, useState } from 'react';
@@ -32,9 +33,9 @@ function LedgerTotals({ groups }: { groups: FinancePage['groups'] }) {
  const summaries = [...totals].map(([currency, total]) =>
   <div className="finance-metric-group" key={currency}>
    <dl>
-    <div><dt><LabelI18n text={"支出"}/></dt><dd>{financeMoney(total.expense, currency)}</dd></div>
-    <div><dt><LabelI18n text={"收入"}/></dt><dd>{financeMoney(total.income, currency)}</dd></div>
-    <div><dt><LabelI18n text={"结余"}/></dt><dd>{financeMoney(total.income - total.expense, currency)}</dd></div>
+    <div><dt><LabelI18n text={"支出"}/></dt><dd><Count text={financeMoney(total.expense, currency)}/></dd></div>
+    <div><dt><LabelI18n text={"收入"}/></dt><dd><Count text={financeMoney(total.income, currency)}/></dd></div>
+    <div><dt><LabelI18n text={"结余"}/></dt><dd><Count text={financeMoney(total.income - total.expense, currency)}/></dd></div>
    </dl>
    <details><summary><LabelI18n text={"分类汇总"}/></summary>
     <ul>{groups.filter(group => group.currency === currency).map(group =>
@@ -66,7 +67,7 @@ function SubscriptionTotals({ plans, today }: { plans: FinanceSubscription[]; to
    <div className="finance-summary-groups">{[...yearly].map(([currency, amount]) =>
     <div className="finance-metric-group" key={currency}><dl>
 
-     <div><dt><LabelI18n text={"全年估算"}/></dt><dd>{financeMoney(amount, currency)}</dd></div>
+     <div><dt><LabelI18n text={"全年估算"}/></dt><dd><Count text={financeMoney(amount, currency)}/></dd></div>
     </dl></div>)}</div>
   </details>
  </div>;

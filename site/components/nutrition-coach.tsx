@@ -1,5 +1,6 @@
 'use client';
 import { UiText as LabelI18n, LocalizedControl as ControlI18n } from "@/components/language";
+import {Count} from './studio-motion';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import { Settings2, ChartNoAxesCombined } from 'lucide-react';
 import {setDay,zoneQuery} from './meal-days';
@@ -79,7 +80,7 @@ export default function NutritionCoach({date,onDate,refreshKey='',mode='daily',g
  const targetNumbers=<IntakeTargets goals={view.goals}/>;
  const pace=<p className="coach-pace"><span><UiText text="目标速度："/>{view.config.mode==='maintain'?'维持体重':(view.config.mode==='lose'?'每周减重 ':'每周增重 ')+foodFormat(view.config.weeklyRate)+' kg'}</span><span><UiText text="实际趋势："/>{trend.weekly===null?'数据不足':(trend.weekly>0?'+':'')+foodFormat(trend.weekly)+' kg/周'}</span></p>;
  const content=<div className="coach-detail-content">{pace}{targetNumbers}
-  <div className="coach-trend-stats"><div><small><UiText text="最新体重"/></small><b>{trend.latest?foodFormat(trend.latest.kg)+' kg':'—'}</b><small>{trend.latest?.date??'尚未同步'}</small></div><div><small><UiText text="近7天均重"/></small><b>{trend.recentMean===null?'—':foodFormat(trend.recentMean)+' kg'}</b><small>{trend.recentCount} <UiText text="天有记录"/></small></div><div><small><UiText text="每周趋势"/></small><b>{trend.weekly===null?'—':(trend.weekly>0?'+':'')+foodFormat(trend.weekly)+' kg'}</b><small><UiText text="按两周均重及实际间隔估算"/></small></div></div>
+  <div className="coach-trend-stats"><div><small><UiText text="最新体重"/></small><b><Count text={trend.latest?foodFormat(trend.latest.kg)+' kg':'—'}/></b><small>{trend.latest?.date??'尚未同步'}</small></div><div><small><UiText text="近7天均重"/></small><b><Count text={trend.recentMean===null?'—':foodFormat(trend.recentMean)+' kg'}/></b><small>{trend.recentCount} <UiText text="天有记录"/></small></div><div><small><UiText text="每周趋势"/></small><b><Count text={trend.weekly===null?'—':(trend.weekly>0?'+':'')+foodFormat(trend.weekly)+' kg'}/></b><small><UiText text="按两周均重及实际间隔估算"/></small></div></div>
   {view.weights.length>1&&<ControlI18n as="div" className="coach-weight-chart" aria-label="体重趋势"><ControlI18n as="svg" role="img" aria-label="最近体重曲线，横轴为日期，纵轴为公斤" viewBox="0 0 500 100" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" strokeWidth="2" points={view.weights.map(w=>{const min=Math.min(...view.weights.map(x=>x.kg)),max=Math.max(...view.weights.map(x=>x.kg));const start=Date.parse(view.weights[0].date),span=Math.max(86400000,Date.parse(view.weights.at(-1)!.date)-start);return `${5+(Date.parse(w.date)-start)/span*490},${90-(w.kg-min)/Math.max(1,max-min)*80}`;}).join(' ')}/></ControlI18n><small>{view.weights[0].date} — {view.weights.at(-1)!.date} · kg</small></ControlI18n>}
   <p>{view.advice.reason}</p><p className="muted">{view.advice.completeDays}/14 <UiText text="天记录完整"/> · <UiText text={view.advice.confidence==='medium'?'数据较充足，仍需观察':'数据不足，暂不作确定判断'}/></p>
   {result?.summary&&<details><summary><UiText text="上次 AI 解读"/></summary><p>{result.summary}</p></details>}

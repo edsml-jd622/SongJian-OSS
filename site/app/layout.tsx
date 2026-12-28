@@ -1,3 +1,5 @@
+import StudioMotion from '@/components/studio-motion';
+import './studio-motion.css';
 import type { Metadata } from "next";
 import "./globals.css";
 import { LanguageProvider } from "@/components/language";
@@ -36,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN">
-      <body className="antialiased"><LanguageProvider>{children}<LucianEffects /></LanguageProvider></body>
+      <body className="antialiased"><LanguageProvider>{children}<LucianEffects /><StudioMotion /></LanguageProvider></body>
     </html>
   );
 }

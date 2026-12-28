@@ -1,5 +1,6 @@
 'use client';
 import { UiText as LabelI18n, LocalizedControl as ControlI18n } from "@/components/language";
+import {exitCard,turnCard} from './studio-motion';
 import { takeAssistantPageAction } from '@/lib/assistant-page-action';
 
 import { useCallback,useEffect,useMemo,useRef,useState } from 'react';
@@ -144,8 +145,8 @@ function MediaPreview({kind,record,onClose,onEdit}:{kind:MediaKind;record:LifeRe
   if(!dialog.current?.open)dialog.current?.showModal();
  },[]);
  function dismiss(action:()=>void) {
-  dialog.current?.close();
-  action();
+  const finish=()=>{dialog.current?.close();action()};
+  if(action===onClose)exitCard(dialog.current,finish);else finish();
  }
  return <dialog className="media-editor media-preview" ref={dialog} aria-labelledby="media-preview-title"
   onCancel={event=>{event.preventDefault();dismiss(onClose);}}>
@@ -213,7 +214,7 @@ function MediaRecall({records,loading,onOpen}:{records:LifeRecord[];loading:bool
    </article>
   </div>
   <div className="media-recall-actions">
-   <button type="button" className="primary" disabled={entries.length<2} onClick={next}><Shuffle size={16}/><LabelI18n text={"换一张"}/></button>
+   <button type="button" className="primary" disabled={entries.length<2} onClick={e=>turnCard(e.currentTarget,next)}><Shuffle size={16}/><LabelI18n text={"换一张"}/></button>
    <button type="button" className="quiet" aria-haspopup="dialog" onClick={event=>onOpen(kind,record,event.currentTarget)}><LabelI18n text={"查看记录"}/></button>
   </div>
  </ControlI18n>;

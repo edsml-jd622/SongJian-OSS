@@ -26,4 +26,4 @@ node manage.mjs restore ../snapshot-01
 
 ## 可选服务
 
-助手使用 [自行配置的模型](../ai-bridge/README.md)。[助手与官方语音直连](API-COSTS.md)。[私人语音服务配置](../ai-bridge/README.md)。主题仅开放经典样式。
+助手使用 [自行配置的模型](../ai-bridge/README.md)。[助手与官方语音直连](API-COSTS.md)。[私人语音服务配置](../ai-bridge/README.md)。在「我的空间」的「外观与交互」下切换五套主题。减少动效可单独设置。

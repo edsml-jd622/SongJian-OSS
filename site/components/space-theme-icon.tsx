@@ -1,6 +1,6 @@
 'use client';
 
-import type { ComponentProps, CSSProperties } from 'react';
+import type { ComponentProps } from 'react';
 
 import {
  Anchor, Aperture, Archive, Backpack, BarChart3, Bell, Binoculars, BookOpen,
@@ -13,16 +13,8 @@ import {
 import type { SpaceTheme } from '@/lib/space-theme';
 import { useSpaceTheme } from './space-theme';
 
-const islandItemIcons = new Map([
- ...['overview', 'meal', 'fitness', 'journal', 'library', 'possessions', 'finance', 'subscriptions', 'travel', 'pets', 'photo',
-  'share', 'menu', 'calendar', 'statistics', 'foods', 'recall', 'movie', 'music', 'tasks']
-  .map(slot => [slot, slot] as const),
- ['diary', 'meal'], ['records', 'journal'], ['date', 'calendar'],
- ['pet-profiles', 'pets'], ['schedule', 'calendar'], ['agenda', 'journal'], ['map', 'travel'], ['plan', 'calendar'], ['departures', 'subscriptions'], ['book', 'library'], ['items', 'possessions'], ['stats', 'statistics'],
-] as const);
-
 const iconSets: Partial<Record<SpaceTheme, Record<string, LucideIcon>>> = {
- 'animal-island': { brand: Leaf, game: Gamepad2 },
+ 'animal-island': { brand: Leaf, game: Gamepad2, overview: Shell, fitness: Flame, meal: Soup, journal: NotebookPen, library: BookOpen, travel: Sailboat, possessions: Backpack, subscriptions: Bell, finance: Coins, photo: Camera, share: Wind, menu: Compass, calendar: CalendarDays, foods: ShoppingBasket, recall: Telescope },
  hyrule: {
   brand: Compass, overview: MapIcon, meal: Flame, fitness: Swords, journal: ScrollText,
   library: LibraryBig, possessions: Backpack, finance: Gem, subscriptions: Hourglass,
@@ -53,26 +45,6 @@ export default function SpaceThemeIcon({ slot, fallback: Fallback, size, strokeW
  slot: string; fallback: LucideIcon; size: number; strokeWidth?: number;
 }) {
  const { theme } = useSpaceTheme();
- if (theme === 'animal-island') {
-  if (slot === 'add') return <IslandAdd size={size}/>;
-  const item = islandItemIcons.get(slot);
-  if (item) {
-   return <i className="space-theme-icon island-item-icon" data-icon-slot={slot} aria-hidden="true">
-    <img src={`/space-themes/island-nav/${item}.webp`} width={96} height={96} alt="" draggable={false}/>
-   </i>;
-  }
-  if (slot === 'assistant') {
-   return <i className="space-theme-icon island-character-icon" data-icon-slot={slot} aria-hidden="true">
-     <span className="island-cat-face">
-      <span className="island-cat-gaze">
-       <span className="island-cat-eye" data-side="left"><span className="island-cat-pupil"/></span>
-       <span className="island-cat-eye" data-side="right"><span className="island-cat-pupil"/></span>
-      </span>
-      <span className="island-cat-eyelids"/>
-     </span>
-   </i>;
-  }
- }
  const Icon = iconSets[theme]?.[slot];
  if (!Icon) return <Fallback size={size} strokeWidth={strokeWidth} aria-hidden="true"/>;
  return <i className="space-theme-icon" data-icon-slot={slot} aria-hidden="true">
@@ -81,15 +53,4 @@ export default function SpaceThemeIcon({ slot, fallback: Fallback, size, strokeW
 }
 
 
-function IslandAdd({ size }: { size: ComponentProps<typeof Plus>['size'] }) {
- const iconSize = typeof size === 'number' ? size + 'px' : size;
- return <i className="island-add-icon" aria-hidden="true" style={{ '--island-add-size': iconSize } as CSSProperties}>
-  <span className="island-art island-art--sheep"/>
-  <span className="island-sign">+</span>
- </i>;
-}
-
-export function SpaceAddIcon(props: ComponentProps<typeof Plus>) {
- const { theme } = useSpaceTheme();
- return theme === 'animal-island' ? <IslandAdd size={props.size ?? 24}/> : <Plus {...props}/>;
-}
+export const SpaceAddIcon = Plus;

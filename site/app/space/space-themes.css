@@ -1,22 +1,3 @@
-@import url('/space-themes/island-characters.css');
-
-/* Animal Island is scoped to the signed-in space. Components follow Fitness Island's design reference. */
-@font-face {
- font-family: 'Nunito';
- src: url('/space-themes/nunito.ttf') format('truetype');
- font-style: normal;
- font-weight: 200 1000;
- font-display: swap;
-}
-/* Resource Han Rounded CN Heavy, subset to the two overview heading glyphs. */
-@font-face {
- font-family: 'Island Overview Rounded';
- src: url('/space-themes/island-overview-rounded.woff2') format('woff2');
- font-style: normal;
- font-weight: 900;
- font-display: swap;
- unicode-range: U+603B, U+89C8;
-}
 .space-theme-picker {
  display: flex; align-items: center; justify-content: space-between; gap: 8px;
  padding: 2px 8px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line);
@@ -74,7 +55,7 @@
   radial-gradient(ellipse at 35px 13px, #8cb98e38 0 6px, transparent 6.5px) 5px 7px / 147px 106px,
   radial-gradient(ellipse at 50px 39px, #b5d4a878 0 10px, transparent 10.5px) 65px 32px / 198px 144px,
   linear-gradient(165deg, #d0e9be, #ecf1d9 40rem, #e1eed3);
- font-family: 'Nunito', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', ui-rounded, sans-serif;
+ font-family: ui-rounded, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 [data-space-theme="animal-island"] .space-shell {
  --space-accent: var(--animal-deep);
@@ -194,7 +175,7 @@
  max-width: none;
  margin: 0;
  color: #315740;
- font: 900 clamp(24px, 5vw, 54px)/1.1 'Nunito', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+ font: 900 clamp(24px, 5vw, 54px)/1.1 ui-rounded, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
  letter-spacing: .015em;
 }
 [data-space-theme="animal-island"] .space-shell[data-section="overview"] .dashboard-title .island-overview-title {
@@ -202,7 +183,7 @@
  align-items: center;
  gap: clamp(4px, .55vw, 7px);
  color: #fffbe9;
- font-family: 'Island Overview Rounded', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+ font-family: ui-rounded, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
  font-size: clamp(22px, 3.4vw, 38px);
  line-height: 1;
  letter-spacing: 0;
@@ -340,7 +321,7 @@
  flex: none;
  inline-size: 32px;
  block-size: 23px;
- background: url('/space-themes/island-dormouse.webp') center / contain no-repeat;
+ background: radial-gradient(ellipse at center, #91b963 46%, transparent 49%); transform: rotate(-32deg);
 }
 .island-villager-portrait::before {
  content: "";
@@ -372,7 +353,7 @@
  content: "";
  position: absolute;
  inset: 0;
- background: url('/space-themes/island-portrait-cat.jpg') no-repeat;
+ background: none;
  background-size: 525% 1049.18%;
 }
 .island-cat-face::before {
@@ -494,3 +475,5 @@
  [data-space-theme="animal-island"] :is(.primary,.meal-nav-add-circle,.assistant-launch,.assistant-send) { transition: none; }
 }
 
+
+[data-space-theme="animal-island"] .island-villager-strip > svg { color:#496438; background:#fff5c6; padding:5px; width:34px; height:34px; border-radius:50%; }

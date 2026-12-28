@@ -1,0 +1,44 @@
+html:root[data-theme][data-space-theme="animal-island"] {
+ --bg:#e7f0d7;
+ --bg-el:#f7f3df;
+ --surface:#fffdf3;
+ --surface-2:#f7f3df;
+ --surface-3:#eaf2d9;
+ --surface-raised:#fffdf3;
+ --raised-line:#d6ccb3;
+ --label:#624525;
+ --label-2:#725d42;
+ --label-3:#826e54;
+ --label-4:#c4b89e;
+ --label-dim:#725d42;
+ --sep:#d6ccb3;
+ --sep-op:#d6ccb3;
+ --acc:#19c8b9;
+ --acc-2:#11a89b;
+ --acc-ink:#20675c;
+ --on-acc:#174a43;
+ --acc-soft:#e6f9f6;
+ --acc-line:#a8d7bd;
+ --r-card:28px;
+ --r-lg:32px;
+ color-scheme: light;
+}
+html:root[data-space-theme="animal-island"] #tabbar .songjian-tab-capsule {
+ background:var(--surface);
+ border-color:var(--sep);
+ box-shadow:0 4px 0 #6a9d8a51, 0 8px 14px #3b706423;
+}
+html:root[data-space-theme="animal-island"] #tabbar .songjian-tab-capsule button.on {
+ background:#fff0b4;
+ color:#664a16;
+}
+html:root[data-space-theme="animal-island"] #tabbar button.start .cir {
+ background:#ffda53;
+ color:#503817;
+ border:1px solid #92711c;
+ box-shadow:0 4px 0 #b18a31;
+}
+html:root[data-space-theme="animal-island"] #tabbar button.start.rec .cir {
+ background:#f5c31c;
+ color:var(--label);
+}

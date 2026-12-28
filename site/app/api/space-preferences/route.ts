@@ -9,7 +9,7 @@ const moduleName=z.enum(['overview','meal','fitness','journal','library','posses
 const list=z.array(moduleName).max(12).refine(a=>new Set(a).size===a.length);
 const expected=z.string().uuid().nullable();
 const edit=z.discriminatedUnion('name',[
- z.object({name:z.literal('theme'),value:z.literal('songjian'),expected}).strict(),
+ z.object({name:z.literal('theme'),value:z.enum(['songjian','animal-island','hyrule','shinobi','grand-line']),expected}).strict(),
  z.object({name:z.literal('language'),value:z.enum(['zh-CN','en']),expected}).strict(),
  z.object({name:z.literal('motion'),value:z.boolean(),expected}).strict(),
  z.object({name:z.literal('navigation'),value:z.object({

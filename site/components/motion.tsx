@@ -23,7 +23,7 @@ function useSelectionMotion(root: RefObject<HTMLElement | null>, bar: RefObject<
     const trailing = horizontal ? (forward ? 'left' : 'right') : (forward ? 'top' : 'bottom');
     for (const edge of ['left', 'right', 'top', 'bottom'] as const) {
      if (!Number.isFinite(before[edge]) || before[edge] === target[edge]) continue;
-     indicator.animate([{ [edge]: before[edge] + 'px' }, { [edge]: target[edge] + 'px' }], { duration: edge === leading ? 310 : 360, delay: edge === trailing ? 65 : 0, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' });
+     indicator.animate([{ [edge]: before[edge] + 'px' }, { [edge]: target[edge] + 'px' }], { duration: edge === leading ? 205 : 235, delay: edge === trailing ? 24 : 0, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' });
     }
    }
    initialized.current = true;
@@ -60,9 +60,9 @@ export function MotionSurface({ value, order, children }: { value: string; order
   previous.current = { value, order };
   const interrupted = node.getAnimations().length > 0;
   const current = getComputedStyle(node);
-  const from = interrupted ? { transform: current.transform } : { transform: `translateX(${direction * 48}px)` };
+  const from = interrupted ? { transform: current.transform } : { transform: `translateX(${direction * 24}px)` };
   node.getAnimations().forEach(a => a.cancel());
-  if (!motionPreference().matches) node.animate([from, { transform: 'translateX(0)' }], { duration: 760, easing: 'cubic-bezier(.25,.55,.25,1)' });
+  if (!motionPreference().matches) node.animate([from, { transform: 'translateX(0)' }], { duration: 240, easing: 'cubic-bezier(.25,.55,.25,1)' });
  }, [value, order]);
  return <div className="motion-surface"><div ref={root} className="motion-content">{children}</div></div>;
 }

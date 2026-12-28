@@ -1,0 +1,59 @@
+html:root[data-theme][data-space-theme="shinobi"] {
+ --bg: #e9d5ba;
+ --bg-el: #f8e5c8;
+ --surface: #fff4e2;
+ --surface-3: #f3d4ad;
+ --label: #33221e;
+ --label-2: #574136;
+ --label-3: #644c40;
+ --label-4: #715344;
+ --sep: #b18b72;
+ --acc: #973b25;
+ --acc-2: #78291c;
+ --r-card: 6px;
+ --r-lg: 9px;
+}
+html:root[data-theme][data-space-theme="grand-line"] {
+ --bg: #d3e4e7;
+ --bg-el: #f4e4bd;
+ --surface: #fff5dd;
+ --surface-3: #e8d7aa;
+ --label: #193847;
+ --label-2: #3a5058;
+ --label-3: #4c5b5e;
+ --label-4: #556264;
+ --sep: #a68b59;
+ --acc: #164b60;
+ --acc-2: #11384a;
+ --r-card: 12px;
+ --r-lg: 16px;
+}
+html:root[data-theme]:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) {
+ --surface-2: var(--bg-el);
+ --surface-raised: var(--surface);
+ --raised-line: var(--sep);
+ --label-dim: var(--label-2);
+ --sep-op: var(--sep);
+ --acc-ink: var(--acc);
+ --acc-soft: var(--surface-3);
+ --on-acc: #fffaf0;
+ --acc-line: var(--sep);
+ color-scheme: light;
+}
+html:root:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) #tabbar .songjian-tab-capsule {
+ background: var(--surface);
+ border-color: var(--sep);
+ box-shadow: inset 0 0 0 3px var(--bg-el);
+}
+html:root:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) #tabbar .songjian-tab-capsule button.on {
+ background: var(--acc-soft);
+ color: var(--acc-ink);
+}
+html:root:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) #tabbar button.start .cir {
+ background: var(--acc);
+ color: var(--on-acc);
+}
+html:root:is([data-space-theme="shinobi"],[data-space-theme="grand-line"]) #tabbar button.start.rec .cir {
+ background: var(--acc-2);
+ color: var(--on-acc);
+}

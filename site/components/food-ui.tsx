@@ -1,4 +1,5 @@
 'use client';
+import {exitCard} from './studio-motion';
 import { confirmInterface } from '@/lib/language';
 import { UiText, LocalizedControl } from '@/components/language';
 import PhotoSourcePicker from './photo-source-picker';
@@ -74,7 +75,7 @@ export function FoodSheet({ title, headerExtra, children, onClose, busy = false,
   root.style.overflow = 'hidden'; body.style.position = 'fixed'; body.style.top = -y + 'px'; body.style.width = '100%'; node?.showModal();
   return () => { node?.close(); root.style.overflow = overflow; Object.assign(body.style, saved); window.scrollTo(0, y); previous?.focus({ preventScroll: true }); };
  }, []);
- const close = () => { if (!busy && (!dirty || confirmInterface('放弃尚未保存的修改？'))) dialog.current?.close(); };
+ const close = () => { if (!busy && (!dirty || confirmInterface('放弃尚未保存的修改？'))) {const el=dialog.current;if(el?.querySelector('form,input,textarea'))el.close();else exitCard(el,()=>el?.close());} };
  return <dialog ref={dialog} className={'entry-dialog food-sheet ' + className} aria-labelledby={titleId.current} onScrollCapture={event => {
   const target = event.target as HTMLElement;
   if (target.matches('.daily-meal-editor > .form-content')) {
